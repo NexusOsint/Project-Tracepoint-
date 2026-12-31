@@ -38,4 +38,4 @@ footer{border-top:1px solid var(--ln);padding-block:40px}footer .wrap{display:fl
  .go .btn{flex:1 1 100%}.pair,.grp{grid-template-columns:minmax(0,1fr)}.grp ul{grid-template-columns:minmax(0,1fr);gap:18px}.grp>div p{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.lim .btn{margin-top:22px}.lim li p a{color:var(--fg)}
+.lim .btn{margin-top:22px}.lim li p a,.rule a{color:var(--fg)}.rule{color:var(--dim);margin-top:48px;max-width:62ch}.rule b{color:var(--fg)}

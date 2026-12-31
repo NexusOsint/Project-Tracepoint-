@@ -140,11 +140,13 @@
 - **Public means public.** No private people, no phone numbers, no leaked data and no face identification. Cameras come only from feeds their owners publish.
 - **Leads, not proof.** Sources can be late, wrong or down, so confirm anything important.
 
+## Rules
+
+**Searching for minors, or for anyone's private information, is strictly prohibited.** Private means things like home addresses, phone numbers, leaked data and where someone is. When we learn of misuse we act on it, which can mean blocking access or reporting it to the police. The full rules are in the [acceptable use policy](ACCEPTABLE_USE.md).
+
 ## License
 
-Copyright 2026 Overfell. Tracepoint is source-available, not open source. Under the [PolyForm Strict License 1.0.0](LICENSE.md) you may read the code and use it for noncommercial purposes. You may not sell it, change it or pass on copies. This is a summary, and the license text is what counts.
-
-Please also follow the [acceptable use policy](ACCEPTABLE_USE.md): no stalking, no harassment and no unauthorized access.
+Copyright 2026 Overfell. Tracepoint is source-available, not open source. Under the [PolyForm Strict License 1.0.0](LICENSE.md) you may read the code and use it for noncommercial purposes. You may not sell it, change it or pass on copies. That helps prevent misuse, because nobody may take out the limits and share the result, or turn it into a paid people-search service. This is a summary, and the license text is what counts.
 
 Libraries, lists and data from other people keep their own licenses. See [THIRD-PARTY.md](THIRD-PARTY.md).
 

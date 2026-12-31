@@ -25,3 +25,6 @@
 .terms-open{flex:1;display:grid;place-items:center;min-height:50px;border-radius:var(--pill);background:var(--fg);color:var(--ink);font-weight:600;text-decoration:none}
 @media(max-width:640px){#terms{padding:0;place-items:stretch}.terms-card{width:100%;border:0;border-radius:0;background:var(--bg)}.terms-in{padding:max(22px,env(safe-area-inset-top)) 20px 20px}.terms-foot{padding:14px 20px max(18px,env(safe-area-inset-bottom))}.terms-by{margin-bottom:20px}}
 @media(max-height:620px){.terms-by{margin-bottom:12px}#terms h1{font-size:30px;margin-bottom:12px}.terms-key li{padding-block:8px}.terms-key li::before{top:15px}.terms-foot{padding-top:10px}.terms-foot p{margin-bottom:10px;font-size:13px}}
+
+/* a search that breaks the terms (rules.js) */
+.stopped h2{font-size:18px;margin:0 0 8px}.stopped p+p{margin-top:8px}.stopped p~p{color:var(--dim)}.stopped .k-bar{margin-top:16px;align-items:center;gap:10px 16px}.sug .stopped{border:0;padding:12px 14px}#pal .l .none+button{margin-top:2px}

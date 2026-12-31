@@ -111,6 +111,7 @@ inn.append(
   sec('Terms and conditions',h('p',{textContent:'The rules for using Tracepoint, and what you may never search for.'}),h('div',{className:'st-acts'},btn('Read the terms',()=>tpTerms.read()))),
   sec('Privacy',facts([
     ['No account','No sign in, no ads and no tracking code.'],
+    ['Search check','The words you type are checked on this device. A search about a minor or someone’s private details is stopped. Nothing about it is saved or sent.'],
     ['What stays here','Cases, recent targets, past results, your board and these settings are kept in this browser only.'],
     ['What others see','Most lookups, camera pictures and map tiles come straight from the source, which sees your internet address and what you asked for. The rest go through Tracepoint’s own server. Opening the app also loads lettering from Google. A few tools fetch a part from jsDelivr when you use them.'],
     ['Passwords','The leak check sends the first 5 characters of a scrambled fingerprint, never the password.'],

@@ -181,9 +181,10 @@ tool({
   takes:[],kinds:['topic','place','city','country','company'],
   ask:'wildfire, London flood, data breach',examples:['wildfire','data breach','Red Cross'],
   icon:'M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 13h6',
-  verbs:'(?:latest )?news(?: about| on| for)?|what are people saying about|social (?:buzz|posts) (?:about|on)',cmd:'news',button:'Look up',
+  verbs:'(?:latest )?news(?: about| on| for)?|what are people saying about|social (?:buzz|posts) (?:about|on)',cmd:'news',rules:'free',button:'Look up',
   build:()=>[h('label',{className:'social-span'},'Time',span),nowBox],
   show(){if(!lastAsk)now()},
+  stopped(){nowBox.hidden=true},
   async run(v,{paint,live}){
     const no=refuse(v);if(no)throw Error(no);
     const me=++runs,on=()=>live()&&me===runs;nowBox.hidden=true;lastAsk=v;

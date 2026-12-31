@@ -42,7 +42,7 @@ let opts=[],at=-1,wait=0,sseq=0,seq=0,trail=[];
 const shut=()=>{clearTimeout(wait);sseq++;sug.hidden=true;opts=[];at=-1;coin.setAttribute('aria-expanded','false');coin.removeAttribute('aria-activedescendant')};
 const light=i=>{opts[at]?.setAttribute('aria-selected','false');at=i;const o=opts[at];if(!o)return coin.removeAttribute('aria-activedescendant');o.setAttribute('aria-selected','true');o.scrollIntoView({block:'nearest'});coin.setAttribute('aria-activedescendant',o.id)};
 async function suggest(){
-  const q=coin.value.trim(),me=++sseq;if(q.length<2)return shut();
+  const q=coin.value.trim(),me=++sseq;if(q.length<2||tpRules.check(q))return shut();
   let l;try{l=(await getJSON(WD+'action=wbsearchentities&language=en&limit=20&search='+encodeURIComponent(q))).search||[]}catch{return}   /* Search still works and reports the problem */
   if(me!==sseq||document.activeElement!==coin)return;
   l=l.filter(x=>x.label&&COISH.test(x.description||'')).slice(0,6);if(!l.length)return shut();
@@ -65,7 +65,7 @@ const box=h('div',{className:'co-find'},form,sug);
 async function job(f){
   const me=++seq;shut();goB.disabled=true;out.replaceChildren(kit.wait('Asking Wikidata'));toolBusy('company',1);
   try{return await f(()=>me===seq)}
-  catch(e){const m=e?.say||plain(e);if(me===seq)out.replaceChildren(kit.note(m,'bad'),h('h2',{textContent:'Try one of these'}),egs());throw Error(m)}
+  catch(e){const m=e?.say||plain(e);if(me===seq)out.replaceChildren(e?.rule?tpRules.card(e.rule,1):kit.note(m,'bad'),h('h2',{textContent:'Try one of these'}),egs());throw Error(m)}
   finally{if(me===seq){goB.disabled=false;toolBusy('company',0)}}
 }
 /* Opens the best match straight away and keeps the others one tap below it. */

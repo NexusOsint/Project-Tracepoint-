@@ -92,6 +92,7 @@ async function expandCo(n){
 const expand0=expand;expand=async(n,full)=>n.type==='company'?expandCo(n):expand0(n,full);
 const coin=h('input',{placeholder:'Company or group name',ariaLabel:'Company',onkeydown:e=>{if(e.key==='Enter')coFind()}}),coo=h('div');
 async function coSearch(q){
+  tpRules.stop(q);
   /* ask for 20 but check only 8 records, company-like descriptions first, because each record is large */
   const co=x=>/compan|corporat|conglomerate|manufactur|business|enterprise|group|brand|bank|retail|airline|holding|firm|maker/i.test(x.description||''),s=(await getJSON(`${WD}action=wbsearchentities&language=en&limit=20&search=${encodeURIComponent(q)}`)).search.sort((a,b)=>co(b)-co(a)).slice(0,8);if(!s.length)return[];
   const e=await ents(s.map(x=>x.id),'claims');return s.filter(x=>isCo(e[x.id]));

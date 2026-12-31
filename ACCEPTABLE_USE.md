@@ -34,6 +34,7 @@ Don't count on a search being anonymous. Most lookups go straight to the source,
 
 Some limits are built in:
 
+- **Searches that look like they break these rules are stopped** before they are sent. The check reads your words on your own device, and doesn't save, count or send them. It is simple and reads English only, so it misses some things. A search that gets through can still break these rules.
 - No tool finds a person's phone number, home address or leaked records, and none identifies faces.
 - **Username search** only says whether a public page exists. It refuses phone numbers and full names.
 - **WHOIS lookup** leaves out the names and contact details of private people.

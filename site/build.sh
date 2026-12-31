@@ -14,8 +14,8 @@ J
 { for f in tools/*.css; do echo "/* $f */"; cat "$f"; echo; done; cat $T/p.css; } > $T/q.css; mv $T/q.css $T/p.css
 mv $T/p.js pages.js; mv $T/p.css pages.css; rm -r $T
 # All scripts share one global scope: a name declared twice stops the second file.
-cat land.js opening.js terms.js intro.js app.js more.js map.js menu.js tool.js tools.js shell.js | sed "s/^'use strict';//" > /tmp/all$$.js; node --check /tmp/all$$.js 2>&1 | head -4; rm /tmp/all$$.js
-for f in land opening terms intro app more map menu tool shell pages tools; do node --check $f.js || echo "BROKEN $f.js"; done
+cat land.js opening.js terms.js intro.js app.js more.js map.js menu.js rules.js tool.js tools.js shell.js | sed "s/^'use strict';//" > /tmp/all$$.js; node --check /tmp/all$$.js 2>&1 | head -4; rm /tmp/all$$.js
+for f in land opening terms intro app more map menu rules tool shell pages tools; do node --check $f.js || echo "BROKEN $f.js"; done
 # The server file: worker.src.js plus the routes of every tools/*.worker.js, as one small file. Needs esbuild (ESBUILD is its path).
 ESBUILD=${ESBUILD:-../node_modules/.bin/esbuild}; i=0; : > tools/.routes.js; L=
 for f in tools/*.worker.js; do i=$((i+1)); echo "import{routes as r$i}from'./$(basename $f)';" >> tools/.routes.js; L="$L...r$i,"; done; echo "export default{$L};" >> tools/.routes.js

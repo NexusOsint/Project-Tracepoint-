@@ -1,4 +1,4 @@
-<!-- version 2026-12-31. Raise this when the meaning changes: everyone is then asked to agree again. After any edit run build.sh (or node terms/build.mjs). -->
+<!-- version 2026-12-31b. Raise this when the meaning changes: everyone is then asked to agree again. After any edit run build.sh (or node terms/build.mjs). -->
 # Terms and conditions
 
 In effect from December 31, 2026.
@@ -29,6 +29,12 @@ Also don't use Tracepoint to:
 
 Follow the law where you are.
 
+## What the tools stop
+
+Before a search is sent, Tracepoint reads the words on your own device. If they look like a search for a minor or for someone's private information, it stops the search and shows this rule. It doesn't save, count or send what you typed.
+
+The check is simple and reads English only. It misses some things, and it can stop a fair search. A search that gets through can still break these terms.
+
 ## What happens if you break these terms
 
 When we learn of misuse, we act on it. Depending on what happened, we can:
@@ -39,7 +45,7 @@ When we learn of misuse, we act on it. Depending on what happened, we can:
 
 ## What is recorded
 
-Tracepoint has no accounts, and we don't keep a list of what you search. Your cases, recent targets, settings and your agreement to these terms are kept in your browser.
+Tracepoint has no accounts, and we don't keep a list of what you search or of searches that were stopped. Your cases, recent targets, settings and your agreement to these terms are kept in your browser.
 
 Don't count on a search being anonymous. Most lookups go straight to the source, which sees your internet address and what you asked for. The rest go through our server, which Cloudflare runs. They may keep their own records.
 

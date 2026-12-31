@@ -515,10 +515,11 @@ function hints(){
 async function search(v){
   v=String(v||'').trim();const me=++ask1;find.blur();sug.replaceChildren(say('Searching'));sug.classList.add('on');
   try{const a=await search1(v,me);if(me===ask1)sug.classList.remove('on');return a}
-  catch(e){if(me===ask1){if(e.shown)sug.classList.remove('on');else{sug.replaceChildren(h('p',{className:'state bad',textContent:e.message}));sug.classList.add('on')}}throw e}
+  catch(e){if(me===ask1){if(e.shown)sug.classList.remove('on');else{sug.replaceChildren(e.rule?tpRules.card(e.rule):h('p',{className:'state bad',textContent:e.message}));sug.classList.add('on')}}throw e}
 }
 async function search1(v,me){
   if(!v)throw Error('Enter a place, address or coordinates');
+  tpRules.stop(v);
   let p=GEO.parse(v);
   if(p?.short){let ref=map?spot():null;if(p.near){const d=await geo(p.near);ref=d.results[0]&&{la:d.results[0].lat,lo:d.results[0].lon};if(!ref)throw Error('No place called '+p.near)}else if(!ref||map.getZoom()<7)throw Error('Add a town after a short Plus Code, or zoom in near it first');if(me!==ask1)return'Replaced by a newer search';const c=GEO.nearOLC(p.short,ref.la,ref.lo);if(!c)throw Error('That is not a valid Plus Code');p={la:c.la,lo:c.lo}}
   if(p){openAt(p,{zoom:p.zoom||16});return GEO.dec(p.la,p.lo,5)}

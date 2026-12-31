@@ -98,7 +98,7 @@ function where(raw){
 }
 
 async function lookUp(i,n,again){
-  const q=i.value.trim();if(i.asking===q)return;i.asking=q;n.textContent='Looking it up in OpenStreetMap';
+  const q=i.value.trim();if(i.asking===q)return;const no=tpRules.check(q);if(no){n.textContent=tpRules.say(no);return}i.asking=q;n.textContent='Looking it up in OpenStreetMap';
   try{const d=await getJSON('/api/t/geo?q='+encodeURIComponent(q)),r=d.results?.[0];if(i.value.trim()!==q)return;
     if(!r){n.textContent='No place found with that name. Add the country, or paste a position.';return}
     i.value=(+r.lat).toFixed(5)+', '+(+r.lon).toFixed(5);again();n.textContent='Found '+r.label+'. '+(d.attribution||'')}

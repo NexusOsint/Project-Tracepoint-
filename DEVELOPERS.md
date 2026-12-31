@@ -53,6 +53,7 @@ GitHub Pages can't run Tracepoint itself, because many lookups need the server f
 | `site/ui/` | The design of each page |
 | `site/tools/*.js` | One file or more per tool, in the browser |
 | `site/tools/*.worker.js`, `site/worker.src.js` | The server side, for sources a browser can't reach |
+| `site/rules.js` | Stops searches about minors or private details before they are sent |
 | `site/data/` | Camera lists, country outlines and throwaway email domains |
 | `site/tools.js`, `pages.js`, `pages.css`, `_worker.js` | Built files. Don't edit these |
 | `docs/` | The project page |

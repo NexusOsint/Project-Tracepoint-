@@ -13,9 +13,9 @@ function tool(t){
   /* run() does the lookup, paints the page and returns the short line used by the board and console */
   const run=async v=>{
     v=String(v??'').trim();const me=++seq,live=()=>me===seq;
-    if(inp)inp.value=v;if(go_)go_.disabled=true;paint(kit.wait('Working'));toolBusy(id,1);
-    try{const r=await t.run(v,{paint:(...k)=>live()&&paint(...k),live});if(live())said.textContent=r||'Done';return r||'Done'}
-    catch(e){const m=e?.name==='TimeoutError'?'That source took too long. Try again.':e?.say||(e instanceof TypeError||/^\d+$/.test(e?.message)?'That source did not answer. Try again.':e?.message||'That did not work');if(live()){paint(kit.note(m,'bad'));said.textContent=m}throw Error(m)}
+    if(inp)inp.value=v;if(go_)go_.disabled=!!v;paint(kit.wait('Working'));toolBusy(id,1);
+    try{tpRules.stop(v,t.rules);const r=await t.run(v,{paint:(...k)=>live()&&paint(...k),live});if(live())said.textContent=r||'Done';return r||'Done'}
+    catch(e){const m=e?.name==='TimeoutError'?'That source took too long. Try again.':e?.say||(e instanceof TypeError||/^\d+$/.test(e?.message)?'That source did not answer. Try again.':e?.message||'That did not work');if(live()){if(e?.rule)t.stopped?.();paint(e?.rule?tpRules.card(e.rule,1):kit.note(m,'bad'));said.textContent=m}throw Error(m)}
     finally{if(live()){toolBusy(id,0);if(go_)go_.disabled=false}}
   };
   if(t.run&&t.form!==false){

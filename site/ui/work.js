@@ -260,8 +260,8 @@ async function exec1(raw){
   if(!Object.hasOwn(CMD,c)&&!a&&(isT(s)||/^https?:\/\//i.test(s))){hint='Read as: trace '+s;s='trace '+s;[c,a]=split()}
   if(past.at(-1)!==s)past.push(s);past=past.slice(-100);at=past.length;kept=held='';
   if(isT(a))held=a;
-  /* anything that may carry a secret stays out of storage */
-  store.set('hist',past.filter(x=>!/^\S*(pass|leak|crypt|secret|token|jwt|hash|encode|decode)/i.test(x)));
+  /* anything that may carry a secret stays out of storage, and so does a search that the rules stop */
+  store.set('hist',past.filter(x=>!/^\S*(pass|leak|crypt|secret|token|jwt|hash|encode|decode)/i.test(x)&&!tpRules.check(x,'free')&&!tpRules.check(x.replace(/^\S+\s+/,''),'free')));
   term.querySelector('.c-hello')?.remove();
   const body=h('div',{className:'c-body'}),time=h('span',{className:'c-time'}),box=h('section',{className:'c-run'},h('header',{},h('button',{type:'button',className:'c-again',title:'Put this back in the prompt',textContent:'> '+s,onclick:()=>{tin.value=s;tin.focus();suggest()}}),time),body);
   box.l_=s;term.append(box);while(term.children.length>60)term.firstChild.remove();

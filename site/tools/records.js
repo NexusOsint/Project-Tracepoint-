@@ -192,7 +192,7 @@ async function openOrg(o){
 /* ---------- pages ---------- */
 tool({
   id:'records',name:'Public records',group:'OSINT',about:'Search official company, contract, filing and court records in one go. Organisations only, not private people.',
-  ask:'Company or organisation',examples:['Siemens','Rolls-Royce','Boeing'],button:'Search',icon:'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 15h7M9 18h4',cmd:'records',takes:[],kinds:['company'],
+  ask:'Company or organisation',examples:['Siemens','Rolls-Royce','Boeing'],button:'Search',icon:'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 15h7M9 18h4',cmd:'records',rules:'free',takes:[],kinds:['company'],
   verbs:'(?:public |official )?records(?: for| on| of| about)?|(?:company )?filings(?: for| of| by)?|court cases(?: for| about| on)?',
   build(x){
     out=x.out;runTool=x.run;out.setAttribute('aria-live','off');   // the status line speaks instead of the whole list

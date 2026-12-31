@@ -29,7 +29,7 @@ const ACT={
   intel:{ask:'example.com or an IP',open:'intel',run:async v=>{if(!parse(v))throw Error('Enter a website or IP address');iin.value=v;await lookup();const t=[...iout.querySelectorAll('.tag')].map(x=>x.textContent);if(!t.length)throw Error('The reputation service did not answer');return t.every(x=>x==='Key needed')?'Not checked. It needs a free key first':t.includes('Flagged')?'Flagged':t.includes('Not flagged')?'Not flagged'+(t.every(x=>x==='Not flagged')?'':', but not every database answered'):'No answer'}},
   breach:{ask:site,open:'graph',run:lookup1('breach',i=>+i.Breaches?plural(+i.Breaches,'past breach').replace('breachs','breaches'):'No breaches on record')},
   arch:{ask:site,open:'graph',run:lookup1('arch',i=>i['First archived']==='never'?'Never archived':'First archived in '+i['First archived'])},
-  company:{ask:'Company name',open:'graph',run:async v=>{const l=await coSearch(v).catch(()=>{throw Error('Wikidata did not answer. Try again in a minute.')});if(!l.length)throw Error('No company by that name');const n=addCo(l[0].label,l[0].id,null,'');if(!n)throw Error('The graph is full. Clear it in Cases.');await expandCo(n);if(!n.done)throw Error('Wikidata did not answer');return`${n.label}: ${plural(rows().filter(x=>rootOf(x)===n).length-1,'link')}`}},
+  company:{ask:'Company name',open:'graph',run:async v=>{tpRules.stop(v);const l=await coSearch(v).catch(()=>{throw Error('Wikidata did not answer. Try again in a minute.')});if(!l.length)throw Error('No company by that name');const n=addCo(l[0].label,l[0].id,null,'');if(!n)throw Error('The graph is full. Clear it in Cases.');await expandCo(n);if(!n.done)throw Error('Wikidata did not answer');return`${n.label}: ${plural(rows().filter(x=>rootOf(x)===n).length-1,'link')}`}},
   link:{ask:'Paste a link. It is not opened',open:'link',run:async v=>{lin.value=v;lout.replaceChildren();inspect();if(!lout.children.length)throw Error('That is not a link');const n=[...lout.querySelectorAll('.tag.hot')].length;return n?plural(n,'warning'):'No obvious tricks'}},
   vulns:{ask:'Product, such as Chrome',open:'vulns',run:async v=>{vin.value=v;await vul();if(!KEV)throw Error('The CISA list did not answer');return vout.firstChild.textContent.split(' entries')[0]+' on the list'}},
   go:{},place:{},layer:{},layout:{}
@@ -122,7 +122,16 @@ function paintBoard(){
   for(const[a,b]of B.links)if(vis.has(a)&&vis.has(b))wire(a,b,'link');
   wires.replaceChildren(...W,svg('path',{id:'loose',class:'link'}));
   $('#b-undo').disabled=!past.length;$('#b-redo').disabled=!next.length;
-  drawDock();store.set('board',B);wake();
+  drawDock();store.set('board',keepable());wake();
+}
+/* The board as it is kept on the device. A stopped search stays on the screen, but its words are left out here. */
+function keepable(){
+  const n={};
+  for(const id in B.n){
+    const x=B.n[id],hit=x.err&&tpRules.said(x.out),no=x.own&&(tpRules.check(x.t,x.a==='wanted'?'official':'')||hit&&tpRules.check(x.t,'free'));
+    n[id]=no?{t:'Stopped search',i:'prompt',p:x.p,k:x.k,x:x.x,y:x.y,open:x.open,own:1,err:true,out:tpRules.say(no)}:x.v&&(hit||tpRules.check(x.v))?{...x,v:undefined}:x;
+  }
+  return{...B,n};
 }
 /* a wire from the port of prompt a (at p) to a point: out of the right side, or on phones out of the bottom */
 function bend(a,p,x,y){
@@ -179,7 +188,7 @@ async function exec(id){
   const n=B.n[id],a=n&&ACT[n.a];if(!a?.run||busy.size)return;
   const v=target(id);if(!v){toast(`${n.t} needs something to look at`);return}
   busy.add(id);n.err=false;delete n.found;paintBoard();if(id===B.sel&&!chain)frame();else reveal(id);
-  try{n.out=String(await a.run(v)||'Done');n.found=bx.finds(n.a,v);bx.shown.set(a.open,n.a+' '+v)}catch(e){n.err=true;n.out=!(e instanceof TypeError)&&/^[A-Z]/.test(e?.message||'')?e.message:'No answer. Try again.'}
+  try{tpRules.stop(n.t,n.a==='wanted'?'official':'');n.out=String(await a.run(v)||'Done');n.found=bx.finds(n.a,v);bx.shown.set(a.open,n.a+' '+v)}catch(e){n.err=true;n.out=!(e instanceof TypeError)&&/^[A-Z]/.test(e?.message||'')?e.message:'No answer. Try again.'}
   busy.delete(id);paintBoard();if(id===B.sel&&!chain)frame();if(cur!=='board'&&!chain)toast(n.t+': '+n.out);else told.textContent=n.t+(n.err?' failed: ':': ')+n.out;return!n.err;
 }
 /* chain is false, or how far a branch run has got; stop ends it after the step that is running */

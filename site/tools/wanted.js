@@ -69,7 +69,7 @@ tool({
   about:'Open public appeals from the FBI: missing people, wanted people and cases that need information. Plus official lists in other countries.',
   ask:'Word, such as robbery',button:'Search',empty:true,wide:true,examples:['bank robbery','Texas','arson'],
   icon:'M5 3h14v18H5zM12 7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5M8 17c.6-2 2-3 4-3s3.4 1 4 3',
-  verbs:'wanted(?: by the fbi| list)?|missing(?: persons?| people| children)?|public appeals?',cmd:'wanted',
+  verbs:'wanted(?: by the fbi| list)?|missing(?: persons?| people| children)?|public appeals?',cmd:'wanted',rules:'official',
   build:({run})=>{
     again=()=>run(box().value).catch(()=>{});
     return h('div',{},

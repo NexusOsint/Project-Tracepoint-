@@ -199,6 +199,8 @@ const lit=(s,hit)=>{if(!hit?.size)return[s];const o=[];for(let i=0;i<s.length;){
   const run=(id,a,v)=>{go(a.open);a.run(v).catch(e=>{if(!TOOLS[id])toast(e.message)})};
   function draw(keep){
     let s=q.value.trim();const out=[];opts=[];if(!keep)wide=false;
+    const no=s&&tpRules.typed(s);
+    if(no){l.replaceChildren(H('Search stopped'),h('p',{className:'none',textContent:tpRules.say(no)}),row('results','Read the terms','What is strictly prohibited',()=>tpTerms.read()),...(no==='private'?[]:[row('wanted','Official missing-child appeals','From the FBI and other agencies',()=>go('wanted'))]));l.scrollTop=0;at=0;return pickAt(0)}
     /* a question with a website in it, such as "is github.com safe", is about that website */
     if(/\s/.test(s)&&!read(s).a){const w=s.split(/\s+/).map(w=>w.replace(/^\W+|\W+$/g,'')).find(w=>/^(\d+(\.\d+){3}|.*\.[a-z]{2,})$/i.test(w)&&shapes(w).length);if(w)s=w}
     const all=MODS.flatMap(g=>g[1].map(x=>[...x,g[0]])),seen=store.get('seen',[]).filter(id=>V[id]);
@@ -243,7 +245,7 @@ const VERBNAME={breach:'Past breaches',arch:'Archive history',report:'Risk repor
 const VERBSAY={breach:'Data breaches this site has had',arch:'When the Internet Archive first saved it'};
 /* run a typed prompt: a plain target is traced, a command runs on the board, a place or page opens */
 function say(s){
-  s=s.trim();if(!s)return;const r=read(s);
+  s=s.trim();if(!s)return;if(tpRules.typed(s))return palette(s);const r=read(s);
   if(!r.a)return parse(s)?trace(s):palette(s);
   if(!ACT[r.a].run)return jump(r);
   go('board');if(!r.v){const id=Object.keys(B.n).find(i=>B.n[i].a===r.a);if(id)pick(id);return}

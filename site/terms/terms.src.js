@@ -6,7 +6,7 @@ const VERSION=/*VERSION*/'',TEXT=/*TEXT*/[];
 const POINTS=[
   ['Never search for minors','Anyone under 18 is off limits.'],
   ['Never search for private information','No home addresses, phone numbers, leaked data or where someone is.'],
-  ['Misuse has consequences','We can block you and report it to the police.'],
+  ['Misuse has consequences','Searches that break these rules are stopped. We can block you and report misuse to the police.'],
   ['Searches aren’t anonymous','Sources can see your internet address and what you asked for.'],
   ['Results are leads, not proof','Don’t use them to decide on anyone’s job, housing, credit or insurance.']];
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};

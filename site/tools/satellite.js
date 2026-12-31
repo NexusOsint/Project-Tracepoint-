@@ -391,7 +391,8 @@ function fit(b){map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:24,maxZoom:16,a
 let gseq=0;
 async function look4(){
   const q=find.value.trim(),me=++gseq;if(!q)return find.focus();const p=typeof pt==='function'&&pt(q);if(p){sug.classList.remove('on');find.blur();return open(p[0],p[1],Math.max(14,map.getZoom()))}
-  sug.classList.add('on');sug.replaceChildren(h('p',{className:'hint',textContent:'Searching'}));
+  sug.classList.add('on');const no=tpRules.check(q);if(no)return sug.replaceChildren(tpRules.card(no));
+  sug.replaceChildren(h('p',{className:'hint',textContent:'Searching'}));
   try{
     const r=await fetch('/api/t/geo?q='+encodeURIComponent(q),{signal:AbortSignal.timeout(15000)});if(!r.ok||!/json/.test(r.headers.get('content-type')||''))throw 0;const j=await r.json();if(me!==gseq)return;if(!Array.isArray(j.results))throw 0;
     const l=j.results.filter(x=>Number.isFinite(+x.lat)&&Number.isFinite(+x.lon)&&Math.abs(x.lat)<=90&&Math.abs(x.lon)<=180&&x.lat!==null&&x.lon!==null).slice(0,8);

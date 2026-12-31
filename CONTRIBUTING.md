@@ -46,6 +46,7 @@ export const routes={mytool:(P,env,request,H)=>H.relay('https://api.example.org/
 
 - Use sources that are published for the public, and follow their terms.
 - No lookups of private people, no phone numbers, no leaked data and no face identification.
+- Check what people type before you send it. `tool()` does that with `site/rules.js`. A box or button of your own calls `tpRules.check(text)` first and shows `tpRules.card(rule)`.
 - Never put fetched text into `innerHTML`, and never return or log a key.
 - Say plainly when a source is down. Never show made-up results.
 - Keep it grayscale, and check it at 390 pixels wide.

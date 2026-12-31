@@ -26,7 +26,7 @@ let subject='',context='',related='',relation='publicly affiliated with',evidenc
 tool({
   id:'publicconnections',name:'Public connections',group:'OSINT',
   about:'Find public professional mentions and document source-backed connections between public-facing people and organizations.',
-  ask:'Public-facing name, e.g. a public official or researcher',examples:['Ada Lovelace, mathematician','Tim Berners-Lee, computer scientist'],button:'Find public sources',wide:true,form:false,icon:'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M2 20c0-4 3-6 6-6s6 2 6 6M14 8h4M18 5h4v6h-4z',
+  ask:'Public-facing name, e.g. a public official or researcher',examples:['Ada Lovelace, mathematician','Tim Berners-Lee, computer scientist'],button:'Find public sources',wide:true,form:false,rules:'people',icon:'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M2 20c0-4 3-6 6-6s6 2 6 6M14 8h4M18 5h4v6h-4z',
   build(){
     const wrap=h('section',{className:'k-card'});
     const sub=h('input',{placeholder:'Public-facing person or professional name',ariaLabel:'Public-facing person or professional name',autocomplete:'off'});
@@ -38,6 +38,7 @@ tool({
     const status=h('p',{className:'dim',textContent:'Only add a connection when the source clearly supports it. Do not enter private contact details, home addresses, family details, or sensitive personal information.'});
     const find=btn('Search public sources',()=>{
       subject=safeLabel(sub.value);context=safeLabel(ctx.value);
+      const no=tpRules.check(subject+', '+context,'people');if(no){status.replaceChildren(tpRules.card(no,1));return}
       if(subject.length<2){toast('Enter a public-facing name first.');return}
       if(!context){toast('Add a public role, organization, or topic to narrow the search.');return}
       const q=`"${subject}" ${context}`;
@@ -52,6 +53,7 @@ tool({
     });
     const addEdge=btn('Add documented connection to Trace Graph',()=>{
       const a=safeLabel(sub.value),b=safeLabel(other.value),r=rel.value,u=url.value.trim(),c=safeLabel(ctx.value);
+      const no=tpRules.check([a,b,c].join(', '),'people');if(no){status.replaceChildren(tpRules.card(no,1));return}
       if(a.length<2||!c){toast('Enter a public-facing name and role or topic first.');return}
       if(b.length<2){toast('Enter the connected public organization or work.');return}
       if(!validEvidence(u)){toast('Add an HTTPS source URL that documents this connection.');return}

@@ -459,19 +459,19 @@ const box=h('textarea',{id:C+'q',className:C+'q',placeholder:'Such as solar farm
 const mean=el('p','mean'),tips=h('div'),sent=el('div','sent'),rowBox=el('div','rows'),find=el('a','go');
 const pick=h('select',{ariaLabel:'Search engine',onchange(){pref=eng=this.value;store.set('dorks_engine',pref);paint()}},ENGINES.map(E=>h('option',{value:E.id,textContent:E.name})));
 mean.setAttribute('aria-live','polite');find.target='_blank';find.rel='noopener noreferrer';find.setAttribute('role','link');
-find.onclick=e=>{if(!find.href){e.preventDefault();toast(translate(parse(box.value).k,eng).why);box.focus();return}remember()};
+find.onclick=e=>{if(!find.href){e.preventDefault();const no=tpRules.check(box.value,'free');toast(no?tpRules.say(no):translate(parse(box.value).k,eng).why);box.focus();return}remember()};
 
 const KIND={drop:'Left out',change:'Changed',maybe:'May not work'};
 function paint(){
-  const k=parse(box.value).k,r=translate(k,eng),E=engine(eng),q=text(k);
-  try{sessionStorage.tp_dorks_now=JSON.stringify({q:box.value,e:eng})}catch{}
-  mean.textContent=k.length?explain(k):'Type what you want to find. Add filters below if you get too many results.';
-  const A=[...issues,...advise(k)];put(tips,A.length?kit.note(h('div',{},A.map(s=>h('p',{textContent:s})))):null);
+  const no=tpRules.check(box.value,'free'),k=parse(box.value).k,r=no?{q:'',url:null,notes:[],why:tpRules.say(no)}:translate(k,eng),E=engine(eng),q=text(k);
+  try{no?sessionStorage.removeItem('tp_dorks_now'):sessionStorage.tp_dorks_now=JSON.stringify({q:box.value,e:eng})}catch{}
+  mean.textContent=no?'':k.length?explain(k):'Type what you want to find. Add filters below if you get too many results.';
+  const A=[...issues,...advise(k)];put(tips,no?tpRules.card(no):A.length?kit.note(h('div',{},A.map(s=>h('p',{textContent:s})))):null);
   find.textContent=E.only?'Open':'Search';find.ariaLabel=(E.only?'Open ':'Search ')+E.name;
   if(r.url){find.href=r.url;find.removeAttribute('aria-disabled');find.removeAttribute('tabindex')}else{find.removeAttribute('href');find.setAttribute('aria-disabled','true');find.tabIndex=0}
-  for(const o of pick.options){const x=translate(k,o.value),n=x.notes.filter(m=>m.kind==='drop').length;o.textContent=engine(o.value).name+(!k.length?'':!x.url?' (cannot do this one)':n?` (${n} left out)`:'')}
+  for(const o of pick.options){const x=translate(k,o.value),n=x.notes.filter(m=>m.kind==='drop').length;o.textContent=engine(o.value).name+(!k.length||no?'':!x.url?' (cannot do this one)':n?` (${n} left out)`:'')}
   pick.value=eng;
-  put(sent,E.about&&h('p',{className:'dim',textContent:E.about}),!r.url&&k.length?h('p',{textContent:r.why}):null,
+  put(sent,E.about&&h('p',{className:'dim',textContent:E.about}),!r.url&&k.length&&!no?h('p',{textContent:r.why}):null,
     r.notes.map(n=>item(h('span',{},h('code',{textContent:n.part}),h('br'),n.msg),KIND[n.kind],n.kind==='drop')),
     r.q&&r.q!==q&&[h('h3',{textContent:'Sent to '+E.name+' as'}),h('pre',{textContent:r.q})]);
 }
@@ -512,9 +512,9 @@ const clean=()=>text(parse(box.value).k),top=()=>V.dorks.el.scrollTo({top:0});
 function load(q,e){eng=engine(e||pref).id;if(!e&&engine(eng).only&&!/site:/.test(q))eng='google';box.value=q;fromBox();show('build')}
 function remember(){const q=clean();if(q)store.set('dorks_hist',[{q,e:eng,at:Date.now()},...saved('dorks_hist').filter(x=>x.q!==q||x.e!==eng)].slice(0,40))}
 const clip=(s,m)=>navigator.clipboard?.writeText(s).then(()=>toast(m),()=>toast('This browser would not copy that'))??toast('This browser would not copy that');
-const none=f=>()=>clean()?f(clean()):(toast('Type a search first'),box.focus());
+const none=f=>()=>{const no=tpRules.check(box.value,'free');return no?toast(tpRules.say(no)):clean()?f(clean()):(toast('Type a search first'),box.focus())};
 const saveName=h('input',{ariaLabel:'Name for this search',placeholder:'Name (optional)',maxLength:80,autocomplete:'off'}),saveBox=h('form',{className:'row',hidden:true,onsubmit(e){
-  e.preventDefault();const q=clean();if(!q)return;const L=saved('dorks_saved').filter(x=>x.q!==q||x.e!==eng);
+  e.preventDefault();const q=clean();if(!q||tpRules.check(box.value,'free'))return;const L=saved('dorks_saved').filter(x=>x.q!==q||x.e!==eng);
   if(L.length>=300)return toast('You have 300 saved searches, which is the limit. Remove one first.');
   if(store.set('dorks_saved',[{name:saveName.value.trim()||q.slice(0,80),q,e:eng,at:Date.now()},...L])){saveBox.hidden=true;toast('Saved on this device')}
 }},saveName,h('button',{type:'submit',className:'pri',textContent:'Save'}));
@@ -529,7 +529,7 @@ const TOP=['PDF reports','Spreadsheets and data','Past year','UK government','US
 const subj=h('input',{id:C+'subj',placeholder:'Topic, company, place or website',autocapitalize:'none',autocomplete:'off',spellcheck:false,maxLength:200,oninput:()=>drawT()}),tq=h('input',{type:'search',ariaLabel:'Find a ready-made search',placeholder:'Find one, such as court or map',autocomplete:'off',oninput:()=>drawT()}),tl=h('div'),opened=new Set(['Most used']);
 function tile(t){
   const r=fill(t,subj.value);
-  return h('button',{type:'button',className:C+'t',onclick(){if(r.need){toast(r.need);subj.focus();return}load(r.q,t.e);top()}},h('strong',{textContent:t.name}),h('span',{textContent:t.about}),r.q?h('code',{textContent:r.q}):null);
+  return h('button',{type:'button',className:C+'t',onclick(){const no=tpRules.check(subj.value,'free');if(r.need||no){toast(r.need||tpRules.say(no));subj.focus();return}load(r.q,t.e);top()}},h('strong',{textContent:t.name}),h('span',{textContent:t.about}),r.q?h('code',{textContent:r.q}):null);
 }
 function drawT(){
   const f=tq.value.trim().toLowerCase().split(/\s+/).filter(Boolean),L=f.length?TEMPLATES.filter(t=>f.every(w=>(t.g+' '+t.name+' '+t.about+' '+t.q).toLowerCase().includes(w))):TEMPLATES;
@@ -559,7 +559,7 @@ function show(k){
 tool({
   id:'dorks',name:'Search builder',group:'OSINT',about:'Build a precise web search, then open it in Google, Bing or nine others. Nothing is sent until you open it.',
   ask:'solar grants filetype:pdf',form:false,takes:['domain'],kinds:['domain'],icon:'M10 4a6 6 0 100 12 6 6 0 000-12zM14.500 14.500L21 21M7.500 8.500h5M7.500 11.500h3',
-  verbs:'search for|dorks?(?: for| on)?|google',cmd:'dork',
+  verbs:'search for|dorks?(?: for| on)?|google',cmd:'dork',rules:'free',
   build(x){out=x.out;return[tabs,...Object.values(PANES)]},
   /* fills the builder; the person opens the search */
   async run(v,{paint}){paint();const r=incoming(v);if(!r.q)throw Error('Say what to search for');if(r.subject)subj.value=r.subject;load(r.q);const s=`Ready for ${engine(eng).name}: ${r.q}`;return s.length>90?s.slice(0,88)+'\u2026':s}

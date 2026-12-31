@@ -142,7 +142,7 @@
 
 ## Rules
 
-**Searching for minors, or for anyone's private information, is strictly prohibited.** Private means things like home addresses, phone numbers, leaked data and where someone is. When we learn of misuse we act on it, which can mean blocking access or reporting it to the police. The full rules are in the [acceptable use policy](ACCEPTABLE_USE.md).
+**Searching for minors, or for anyone's private information, is strictly prohibited.** Private means things like home addresses, phone numbers, leaked data and where someone is. When we learn of misuse we act on it, which can mean blocking access or reporting it to the police. You have to accept the [terms and conditions](TERMS.md) before the app opens, and the [acceptable use policy](ACCEPTABLE_USE.md) explains the rules.
 
 ## License
 

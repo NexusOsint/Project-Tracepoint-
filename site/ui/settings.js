@@ -108,6 +108,7 @@ inn.append(
     ['Places','Traffic cameras that public agencies publish, in parts of North America, Europe and Asia. Webcams shared through Windy appear once its key is added.'],
     ['Not private people','There is no lookup for real names, phone numbers, home addresses or leaked personal data. Username search only says whether a public page exists under a name.']])),
   sec('Its limits',h('ul',{className:'st-list'},...['Server locations are approximate. They show a network, not a building or a person.','Open services come from past scans, so they can be out of date.','A clean result means nothing was reported. It does not prove a site is safe.','Company facts come from Wikidata, which volunteers edit. They can be incomplete or old.','The sources are free ones. They limit how often you can ask, and sometimes stop answering.'].map(s=>h('li',{textContent:s}))),h('div',{className:'st-acts'},toSrc)),
+  sec('Terms and conditions',h('p',{textContent:'The rules for using Tracepoint, and what you may never search for.'}),h('div',{className:'st-acts'},btn('Read the terms',()=>tpTerms.read()))),
   sec('Privacy',facts([
     ['No account','No sign in, no ads and no tracking code.'],
     ['What stays here','Cases, recent targets, past results, your board and these settings are kept in this browser only.'],

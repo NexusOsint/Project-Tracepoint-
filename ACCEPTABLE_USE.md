@@ -1,6 +1,6 @@
 # Acceptable use
 
-Tracepoint is for research, journalism, security work, public safety and learning. These rules cover the live site, the Windows app and any copy you run. If you don't agree with them, don't use Tracepoint.
+Tracepoint is for research, journalism, security work, public safety and learning. These rules cover the live site, the Windows app and any copy you run. They are also part of the [terms and conditions](TERMS.md), which the app asks you to accept before you go in.
 
 ## Strictly prohibited
 
@@ -8,7 +8,7 @@ Tracepoint is for research, journalism, security work, public safety and learnin
 
 **Private information.** Don't look for anyone else's home address, private phone number or email, passwords, leaked data, private accounts, medical or financial records, or where they are.
 
-Also don't use it to:
+Also don't use Tracepoint to:
 
 - stalk, harass, threaten, dox or track a person
 - find someone who doesn't want to be found by you

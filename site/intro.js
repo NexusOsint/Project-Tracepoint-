@@ -11,8 +11,11 @@ const load=()=>{if(begun)return;begun=true;
 const read=(k,d)=>{try{return JSON.parse(localStorage['tp_'+k])??d}catch{return d}};
 let seen=true;try{seen=!!sessionStorage.tp_intro}catch{}
 const deep=location.hash&&location.hash!=='#home';           // a link to one page or camera opens that page
+/* terms.js runs this once the terms have been accepted on this device. Nothing starts before that */
+tpTerms(()=>{
 if(seen||deep||read('intro',true)===false)load();
 else try{play(false)}catch(e){document.querySelector('#intro')?.remove();for(const n of document.body.children)n.inert=false;load();setTimeout(()=>{throw e})}
+});
 
 /* again: shown from Settings, when the site is already there */
 function play(again){

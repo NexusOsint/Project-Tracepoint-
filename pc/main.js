@@ -26,7 +26,7 @@ const menu=()=>Menu.buildFromTemplate([
   {label:'Tracepoint',submenu:[{label:'Home',accelerator:'Alt+Home',click:()=>win.loadURL(HOME)},{label:'Reload',accelerator:'CmdOrCtrl+R',click:()=>ours(win.webContents.getURL())?win.reload():win.loadURL(HOME)},{type:'separator'},{role:'quit'}]},
   {role:'editMenu'},
   {label:'View',submenu:[{label:'Back',accelerator:'Alt+Left',click:()=>go(-1)},{label:'Forward',accelerator:'Alt+Right',click:()=>go(1)},{type:'separator'},{role:'resetZoom'},{role:'zoomIn'},{role:'zoomOut'},{type:'separator'},{role:'togglefullscreen'}]},
-  {label:'Help',submenu:[{label:'Project page on GitHub',click:()=>outside('https://github.com/NexusOsint/Project-Tracepoint-')},{label:'Version '+app.getVersion(),enabled:false}]}]);
+  {label:'Help',submenu:[{label:'Project page on GitHub',click:()=>outside('https://github.com/NexusOsint/Project-Tracepoint-')},{label:'Terms and conditions',click:()=>outside(HOME+'terms')},{label:'Version '+app.getVersion(),enabled:false}]}]);
 
 if(!app.requestSingleInstanceLock())app.quit();
 else{

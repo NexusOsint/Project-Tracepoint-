@@ -1,0 +1,27 @@
+/* The terms: the Agree screen before the app, the sheet opened from Settings, and the page at /terms */
+#terms{position:fixed;inset:0;z-index:300;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:24px;background:var(--dots) center/22px 22px,var(--bg)}
+.terms-card{display:flex;flex-direction:column;width:min(620px,100%);max-height:100%;overflow:hidden;background:var(--pan);border:1px solid var(--ln);border-radius:var(--r)}
+.terms-in{flex:1 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:28px 32px 24px;scrollbar-color:var(--ln2) transparent}
+.terms-in:focus-visible{outline-offset:-4px}
+.terms-by{display:flex;align-items:center;gap:12px;margin:0 0 26px;color:var(--dim);font-size:13px;line-height:1.25}
+.terms-by strong{color:var(--fg);font-weight:600}.terms-by b{display:block;color:var(--fg);font:900 22px/1 var(--dot);letter-spacing:-.02em}
+#terms h1{font-size:clamp(34px,9.4vw,46px);line-height:1;margin:0 0 20px;overflow-wrap:anywhere}
+.terms-key{list-style:none;margin:0;padding:0}
+.terms-key li{position:relative;padding:12px 0 12px 24px;border-top:1px solid var(--ln);line-height:1.45}
+.terms-key li::before{content:'';position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--fg)}
+.terms-key strong{display:block;font-weight:600}.terms-key span{color:var(--dim)}
+#terms details{border-top:1px solid var(--ln)}
+#terms summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;font-weight:500;list-style:none}
+#terms summary::-webkit-details-marker{display:none}
+#terms summary::after{content:'';width:9px;height:9px;margin-right:6px;border:solid var(--dim);border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg)}
+#terms details[open]>summary::after{transform:translateY(3px) rotate(-135deg)}
+.terms-text{color:#c9c9cc;line-height:1.6}.terms-text strong{color:var(--fg);font-weight:600}
+#terms .terms-text h2{color:var(--fg);font-size:17px;margin:28px 0 8px}.terms-text ul{margin:0 0 12px;padding-left:20px}.terms-text li{margin:5px 0}
+.terms-text a{overflow-wrap:anywhere}
+.terms-day{margin:24px 0 0;color:var(--dim);font-size:14px}
+.terms-foot{flex:none;padding:16px 32px max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--ln)}
+.terms-foot p{margin:0 0 14px;color:var(--dim);font-size:13.5px;line-height:1.45}
+.terms-go{display:flex;gap:10px}.terms-go button{min-height:50px;padding:8px 24px}.terms-go .pri{flex:1}
+.terms-open{flex:1;display:grid;place-items:center;min-height:50px;border-radius:var(--pill);background:var(--fg);color:var(--ink);font-weight:600;text-decoration:none}
+@media(max-width:640px){#terms{padding:0;place-items:stretch}.terms-card{width:100%;border:0;border-radius:0;background:var(--bg)}.terms-in{padding:max(22px,env(safe-area-inset-top)) 20px 20px}.terms-foot{padding:14px 20px max(18px,env(safe-area-inset-bottom))}.terms-by{margin-bottom:20px}}
+@media(max-height:620px){.terms-by{margin-bottom:12px}#terms h1{font-size:30px;margin-bottom:12px}.terms-key li{padding-block:8px}.terms-key li::before{top:15px}.terms-foot{padding-top:10px}.terms-foot p{margin-bottom:10px;font-size:13px}}

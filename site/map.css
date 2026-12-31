@@ -1,0 +1,200 @@
+/* Camera map. Loads after base.css and uses its variables. */
+.tmap{background:var(--bg);--w:440px;--p:12px}
+.tmap .mapbox{position:absolute;inset:0;background:var(--bg)}
+.tmap .mapbox canvas{touch-action:none}
+.tmap h2{font-size:19px;line-height:1.25;margin:0;text-wrap:balance}
+.tmap h3{font-size:14px;font-weight:500;color:var(--dim);margin:18px 0 4px}
+.tmap p{margin:0}
+.tmap .hint,.tmap .state,.tmap .phead p{color:var(--dim);font-size:14px;line-height:1.45}
+.tmap .cover{position:absolute;inset:0;z-index:2;display:grid;place-content:center;padding:24px;text-align:center;pointer-events:none}
+
+/* icon buttons and the plates that hold them */
+.tmap .mi{width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;flex:none;background:none;border:0;border-radius:50%}
+.tmap .mi svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.tmap .mi:hover{background:var(--up)}
+.tmap .mi.on{background:var(--fg);color:var(--ink)}
+.tmap .mctl{position:absolute;z-index:3;top:var(--p);right:var(--p);display:grid;gap:8px}
+.tmap .mctl>.mi,.tmap .two{background:var(--pan);border:1px solid var(--ln);border-radius:var(--pill)}
+.tmap .mctl>.mi{width:48px;height:48px}.tmap .mctl>.mi:hover{background:var(--up)}.tmap .mctl>.mi.on{background:var(--fg);border-color:var(--fg)}
+.tmap .two{display:grid;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+
+/* search and places */
+.tmap .mtop{position:absolute;z-index:4;top:var(--p);left:var(--p);right:76px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.tmap .mtop>*{pointer-events:auto}
+.tmap .msearch{position:relative;flex:0 0 340px;min-width:0;z-index:1}
+.tmap .msearch input{height:48px;border-radius:var(--pill);background:var(--pan);padding:0 48px 0 20px}
+.tmap .msearch input::-webkit-search-cancel-button{display:none}
+.tmap .wipe{position:absolute;right:2px;top:2px;width:44px;height:44px;color:var(--dim)}
+.tmap .msearch input:placeholder-shown+.wipe{display:none}
+.tmap .mchips{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;padding-right:28px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 36px),#0000)}
+.tmap .mchips button{flex:none;min-height:44px;padding:6px 16px;background:var(--pan);font-size:14.5px;font-weight:400}
+.tmap .mchips button:hover{background:var(--up)}
+.tmap .sug{display:none;position:absolute;top:54px;left:0;width:min(440px,calc(100vw - 24px));max-height:min(430px,60dvh);overflow:auto;background:var(--pan);border:1px solid var(--ln2);border-radius:var(--r);padding:6px}
+.tmap .sug.on{display:block}.tmap .sug .hint{padding:12px 14px}
+.tmap .sug .all{border-top:1px solid var(--ln);border-radius:0 0 14px 14px;font-weight:600}
+.tmap .crow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 14px;align-items:baseline;width:100%;min-height:46px;text-align:left;font-weight:500;background:none;border:0;border-radius:14px;padding:11px 14px}
+.tmap .crow:hover:not(:disabled),.tmap .crow:focus-visible{background:var(--up)}
+.tmap .crow:focus-visible{outline-offset:-2px}
+.tmap .crow:active:not(:disabled){transform:none}
+.tmap .crow span{flex:1 1 55%;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.tmap .crow small{color:var(--dim);font-size:13.5px;font-weight:400}
+.tmap .meter{flex:1 0 100%;height:9px;margin-top:5px;background:radial-gradient(circle,var(--ln2) 1.3px,transparent 1.8px) 0 0/9px 9px}
+.tmap .meter::after{content:'';display:block;height:100%;width:var(--v);background:radial-gradient(circle,var(--fg) 2.7px,transparent 3.2px) 0 0/9px 9px}
+
+/* bottom: facts, actions */
+.tmap .mlow{position:absolute;z-index:3;left:12px;right:12px;bottom:46px;display:grid;grid-template:auto auto/minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;pointer-events:none}
+.tmap .mfoot{grid-area:1/1/3/2;display:grid;justify-items:start;max-width:270px;font-size:14px;line-height:1.45;color:var(--dim);background:var(--pan);border:1px solid var(--ln);border-radius:var(--r);padding:12px 18px}
+.tmap .mfoot strong{font:900 44px/1 var(--dot);letter-spacing:-.03em;color:var(--fg)}
+.tmap .mfoot .what{color:var(--fg)}
+.tmap .mfoot .frow{display:flex;gap:12px;align-items:center;margin-top:4px}.tmap .mfoot .frow button{flex:none;margin:0}
+.tmap .mfoot button{pointer-events:auto;min-height:44px;padding:4px 16px;margin:6px 0 2px;font-size:14px}
+.tmap .mact{grid-area:2/2;display:flex;gap:2px;padding:4px;background:var(--pan);border:1px solid var(--ln);border-radius:var(--pill);pointer-events:auto}
+.tmap .mact button{border:0;background:none;min-height:44px;padding:6px 20px;white-space:nowrap}
+.tmap .mact button:hover{background:var(--up)}.tmap .mact .on,.tmap .mact .on:hover:not(:disabled){background:var(--fg);color:var(--ink)}
+.tmap .wbar{display:none;grid-area:1/2;justify-self:center;background:var(--pan);border:1px solid var(--ln);border-radius:var(--r);padding:8px 18px 2px;font-size:13.5px;line-height:1.45;color:var(--dim);text-align:center;pointer-events:auto}
+.tmap .wbar.on{display:grid}
+.tmap .wcredit a{display:inline-block;padding:7px 0;margin-right:10px;color:inherit}
+.tmap .tip{position:absolute;z-index:4;top:0;left:0;background:var(--fg);color:var(--ink);font-size:13.5px;font-weight:500;padding:4px 12px;border-radius:var(--pill);pointer-events:none;visibility:hidden;max-width:300px}.tmap .tip.on{visibility:visible}
+/* the pin for one exact place: a label on a stem, whose dot sits on the spot */
+.tmap .place{z-index:3;display:flex;flex-direction:column;align-items:center;min-height:0;padding:0;border:0;background:none;border-radius:0;cursor:pointer;transition:none}
+.tmap .place span{max-width:min(260px,70vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--fg);color:var(--ink);font-size:14px;font-weight:600;line-height:1.4;padding:12px 16px;border-radius:var(--pill)}
+.tmap .place i{position:relative;width:2px;height:30px;background:var(--fg)}
+.tmap .place i::after{content:'';position:absolute;left:-7px;bottom:-8px;box-sizing:border-box;width:16px;height:16px;border-radius:50%;background:var(--fg);border:3px solid var(--ink)}
+.tmap .maplibregl-ctrl-bottom-left{max-width:100%}
+.tmap .maplibregl-ctrl-attrib{background:#0f0f11e6;color:var(--dim);font-size:13px;border-radius:var(--pill)}
+.tmap .maplibregl-ctrl-attrib a{color:inherit}
+.tmap .maplibregl-ctrl-attrib-button{filter:invert(1);background-color:transparent}
+
+/* layers */
+.tmap .pop{position:absolute;z-index:6;top:var(--p);right:70px;width:320px;max-height:calc(100% - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent;overscroll-behavior:contain;background:var(--pan);border:1px solid var(--ln2);border-radius:var(--r);padding:16px 18px;visibility:hidden;opacity:0;transform:translateX(10px);transition:opacity .16s,transform .2s var(--ease),visibility .16s}
+.tmap .pop.on{visibility:visible;opacity:1;transform:none}
+.tmap .chk{display:flex;gap:14px;align-items:center;justify-content:space-between;min-height:46px;margin:0;color:var(--fg);font-size:15px;cursor:pointer}
+.tmap .chk[hidden]{display:none}
+.tmap .chk small{display:block;color:var(--dim);font-size:13.5px;line-height:1.3}
+.tmap .chk input{appearance:none;-webkit-appearance:none;width:44px;height:26px;margin:0;padding:0;border:1px solid var(--ctl);border-radius:var(--pill);background:var(--box);position:relative;cursor:pointer;transition:background .16s}
+.tmap .chk input::after{content:'';position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:transform .18s var(--ease)}
+.tmap .chk input:checked{background:var(--fg);border-color:var(--fg)}
+.tmap .chk input:checked::after{background:var(--ink);transform:translateX(18px)}
+.tmap .chk.busy input{opacity:.5}
+.tmap .key{display:flex;gap:14px;align-items:center;min-height:34px;font-size:14px;color:var(--dim)}
+.tmap .key i{width:14px;height:14px;border-radius:50%;flex:none;margin:0 4px}
+.tmap .k1{background:var(--fg)}.tmap .k2{border:2px solid var(--fg)}
+.tmap .key .k3{width:22px;height:22px;margin:0;border:3px dotted var(--fg)}
+.tmap .key .k4{width:12px;height:12px;margin:0 5px;border-radius:0;border:2px solid var(--fg);transform:rotate(45deg)}
+
+/* camera panel */
+.tmap .cam{position:absolute;z-index:5;top:var(--p);right:var(--p);bottom:var(--p);width:var(--w);display:flex;flex-direction:column;overflow:hidden;background:var(--pan);border:1px solid var(--ln2);border-radius:var(--r);transform:translateX(12px);opacity:0;visibility:hidden;transition:transform .26s var(--ease),opacity .2s,visibility .26s}
+.tmap .cam.on{transform:none;opacity:1;visibility:visible}
+.tmap .cam.big{width:min(62%,1000px)}
+.tmap .grab{display:none}
+.tmap .cfix{flex:none}
+.tmap .cbody{flex:1;min-height:0;overflow:hidden auto;padding:4px 20px 20px;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent;overscroll-behavior:contain}
+.tmap .phead{display:flex;align-items:center;gap:2px}
+.tmap .phead>div,.tmap .phead>h2{flex:1;min-width:0;overflow-wrap:anywhere}
+.tmap .phead>button:not(.mi){margin-right:8px}
+.tmap .cam .phead{padding:14px 10px 14px 20px}
+.tmap .pop .phead{margin:-6px -8px 0 0}
+.tmap .frame{position:relative;background:#000;overflow:hidden;aspect-ratio:352/240;margin-inline:auto;max-width:calc(46dvh*var(--ar,1.467))}
+.tmap .cam.big .frame{max-width:calc(68dvh*var(--ar,1.467))}
+.tmap .pic,.tmap .snap{display:block;width:100%;height:100%;object-fit:contain;position:relative}
+.tmap .snap.none{background:radial-gradient(circle,#2f2f35 1.2px,transparent 1.7px) 0 0/12px 12px}
+.tmap .frame:has(.snap.none)::after{content:attr(data-say);position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:84%;padding:8px 18px;border-radius:var(--r);background:var(--pan);border:1px solid var(--ln2);text-align:center;font-size:14.5px;z-index:2}
+.tmap .frame.wait:has(.snap.none)::before{content:'';position:absolute;z-index:1;left:0;right:0;bottom:0;height:12px;background:radial-gradient(circle,var(--fg) 2.6px,transparent 3.2px) 0 0/12px 12px;animation:march 1.4s steps(12) infinite}
+.performance .tmap .frame.wait::before{opacity:.5}
+.tmap .back{position:absolute;inset:0;opacity:.01;z-index:0}
+.tmap .frame>:not(.back){z-index:1}
+.tmap .over{position:absolute;inset:0;pointer-events:none}.tmap .over.on{pointer-events:auto;cursor:crosshair;touch-action:pan-y}
+.tmap .wlink{position:absolute;inset:0}
+.tmap .frame:has(.wlink) .pic{width:auto;height:auto;max-width:100%;max-height:100%;margin:auto}
+.tmap .sline{display:flex;align-items:center;gap:12px;padding:9px 20px;min-height:40px}
+.tmap .state{flex:1}.tmap .state.bad{color:var(--fg)}
+.tmap .sline button{min-height:40px;padding:4px 16px}
+.tmap .tourbar{display:flex;gap:8px;align-items:center;padding:0 20px 12px}.tmap .tourbar span{flex:1}
+.tmap .tourbar button{min-height:44px;padding:4px 16px}
+.tmap .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}
+.tmap .tools .motion,.tmap .tools .pri,.tmap .tools [aria-pressed],.tmap .tools .hint{grid-column:1/-1}
+.tmap .tools button{min-height:46px}
+.tmap .wopen{grid-column:1/-1;display:grid;place-items:center;min-height:46px;border-radius:var(--pill);background:var(--fg);color:var(--ink);font-weight:600;text-decoration:none}
+.tmap .motion{display:none;margin:10px 0 6px}.tmap .motion.on{display:grid;gap:12px}
+.tmap .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tmap .stat strong{display:block;font:900 32px/1 var(--dot);letter-spacing:-.03em}
+.tmap .stat span{font-size:14px;color:var(--dim)}
+.tmap .spark{height:50px}
+.tmap .sws{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-block:1px solid var(--ln);padding:6px 0}
+.tmap .mrow{display:flex;gap:14px;align-items:center}.tmap .mrow label{margin:0;color:var(--fg);font-size:15px}
+.tmap .mrow input[type=range]{flex:1;min-width:0;height:44px}
+.tmap .point{display:flex;gap:18px;align-items:center;margin-top:16px;padding:14px 0;border-block:1px solid var(--ln)}
+.tmap .point strong{display:block;font-size:18px;line-height:1.3;font-weight:600}
+.tmap .point p{color:var(--dim);font-size:14px;line-height:1.45;margin-top:3px}
+.tmap .dial{width:96px;height:96px;flex:none}
+.tmap .dial circle{fill:var(--ln2)}.tmap .dial .lit{fill:var(--fg)}.tmap .dial .hol{fill:none;stroke:var(--fg);stroke-width:1.8}
+.tmap .dial text{fill:var(--dim);font:600 14px var(--sans)}
+.tmap .fact{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--ln);overflow-wrap:anywhere}
+.tmap .fact span:first-child{color:var(--dim)}
+.tmap .plist{margin-inline:-14px}
+.tmap:has(.cam.on) .mctl{right:calc(var(--w) + 24px)}.tmap:has(.cam.on) .mtop{right:calc(var(--w) + 88px)}
+.tmap:has(.cam.on) .mlow{right:calc(var(--w) + 24px);bottom:62px}.tmap:has(.cam.on) .pop{right:calc(var(--w) + 82px)}
+.tmap:has(.cam.on) .maplibregl-ctrl-bottom-left{max-width:calc(100% - var(--w) - 24px)}
+.tmap:has(.cam.big.on){--w:min(62%,1000px)}.tmap:has(.cam.big.on) .cam{width:var(--w)}
+.tmap:has(.cam.big.on) :is(.mchips,.mfoot,.maplibregl-ctrl-bottom-left){display:none}
+.tmap:has(.cam.big.on) .msearch{flex:1 1 auto}
+
+/* wall */
+.tmap .wall{display:none;position:absolute;inset:0;z-index:7;background:var(--bg);padding:20px;overflow:auto}.tmap .wall.on{display:block}
+.tmap .wall .phead{margin-bottom:18px;flex-wrap:nowrap}
+.tmap .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}
+.tmap .wcell{border:1px solid var(--ln);border-radius:var(--r);background:var(--pan);overflow:hidden}
+.tmap .wcell .frame{max-width:none;aspect-ratio:3/2!important}
+.tmap .wrow{display:flex;align-items:center;padding:4px}
+.tmap .wrow .crow small{flex:1 0 100%}
+
+@media(max-width:1180px) and (min-width:761px){.tmap{--w:390px}.tmap .msearch{flex-basis:280px}.tmap:has(.cam.on) .mchips,.tmap:has(.cam.on) .mfoot{display:none}}
+@media(max-width:760px){
+.tmap{--p:10px;--w:0px}
+.tmap .mtop,.tmap:has(.cam.on) .mtop{right:var(--p);display:grid;justify-items:stretch}
+.tmap .sug{width:100%}
+.tmap .mchips{margin-right:-10px}
+.tmap .mctl,.tmap:has(.cam.on) .mctl{top:116px;right:var(--p)}
+.tmap .pop,.tmap:has(.cam.on) .pop{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:min(74%,560px);transform:translateY(16px);z-index:8}
+.tmap .pop.on{transform:none}
+.tmap .chk{min-height:50px}
+.tmap .mlow,.tmap:has(.cam.on) .mlow{left:10px;right:10px;bottom:10px;grid-template:none/minmax(0,1fr)}
+.tmap .mfoot,.tmap .mact,.tmap .wbar{grid-area:auto}
+.tmap .mfoot{justify-self:start;max-width:calc(100% - 64px);padding:8px 16px}.tmap .mfoot strong{font-size:32px}
+.tmap .mact{justify-self:center;max-width:100%}.tmap .mact button{padding:6px 17px}
+.tmap .maplibregl-ctrl-bottom-left{bottom:74px;left:auto;right:0;display:flex;justify-content:flex-end}
+.tmap .maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0 10px 10px}
+/* with a camera open, the map keeps only what helps you look around */
+.tmap:has(.cam.on) :is(.mtop,.mlow,.two.more){display:none}
+.tmap:has(.cam.on) .mctl{top:var(--p)}
+.tmap:has(.cam.on) .mctl>.mi{display:none}
+.tmap:has(.cam.on) .maplibregl-ctrl-bottom-left{bottom:auto;top:var(--p);left:0;right:auto}
+.tmap .cam,.tmap:has(.cam.big.on) .cam{top:auto;left:0;right:0;bottom:0;width:auto;max-height:calc(100% - 8px);border-width:1px 0 0;border-radius:26px 26px 0 0;transform:translateY(24px)}
+.tmap .cam.on{transform:none}
+.tmap .grab{display:grid;place-items:center;flex:none;width:100%;height:26px;min-height:0;padding:0;border:0;border-radius:0;background:none;touch-action:none;position:relative}
+.tmap .grab::before{content:'';width:44px;height:5px;border-radius:9px;background:var(--ln2)}
+.tmap .grab::after{content:'';position:absolute;inset:-4px 0 -12px}
+.tmap .grab:hover:not(:disabled),.tmap .grab:active:not(:disabled){background:none;transform:none}
+.tmap .cam .phead{padding:0 8px 10px 18px;position:relative}
+.tmap .cam .phead .mi:not(:last-child){display:none}
+.tmap .frame{max-width:calc(38dvh*var(--ar,1.467))}
+.tmap .sline{padding:7px 18px}.tmap .cbody{padding-inline:18px}
+.tmap .cam:not(.tall) .cbody{flex:0 1 auto;max-height:clamp(70px,15dvh,150px)}
+.tmap .cam.plain:not(.tall) .cbody{max-height:min(48dvh,400px)}
+.tmap .cam.tall{height:calc(100% - 8px)}
+.tmap .wall{padding:14px}.tmap .wall .phead{flex-wrap:wrap}
+.tmap .wall .phead>div{flex:1 1 70%}.tmap .wall .phead>button:not(.mi){order:3;width:100%;margin:10px 0 0}
+}
+.tmap .frame:has(.snap.none)+.sline .state{opacity:0}
+.tmap .maplibregl-ctrl-attrib-button::after{content:'';position:absolute;inset:-10px}
+@media(min-width:761px) and (max-height:500px){
+.tmap .mlow{bottom:56px}
+.tmap .cam{overflow:hidden auto}.tmap .cam .cbody{flex:none;overflow:visible}
+.tmap:has(.cam.on) :is(.mlow,.two.more){display:none}.tmap:has(.cam.on) .maplibregl-ctrl-bottom-left{font-size:13px}
+.tmap .mfoot{padding:7px 16px;grid-area:2/1/3/2}.tmap .mfoot strong{font-size:28px}.tmap .mfoot .frow{display:none}
+}
+/* a small window, or 200% zoom: the whole camera panel scrolls, since the picture fills it */
+@media(max-width:760px) and (max-height:500px){
+.tmap .cam,.tmap .cam.tall{overflow:hidden auto}.tmap .cam .cbody,.tmap .cam:not(.tall) .cbody{flex:none;max-height:none;overflow:visible}
+.tmap .mfoot,.tmap .two.more{display:none}
+}

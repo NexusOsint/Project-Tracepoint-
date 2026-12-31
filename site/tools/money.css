@@ -1,0 +1,6 @@
+/* 40 px tap targets for links in button rows and for address buttons */
+#v-money .k-bar a{display:inline-flex;align-items:center;min-height:44px}#v-money .k-bar{gap:8px 16px}#v-money button.chip{min-height:44px}
+
+#v-money .chips+.k-more{margin-top:16px}
+#v-money .k-check{grid-template-columns:96px minmax(0,1fr)}#v-money .k-check>b{white-space:nowrap}
+#v-money .item .dim{margin-top:4px}

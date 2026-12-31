@@ -1,0 +1,25 @@
+/* Search builder: layout only. Buttons, inputs, notes, tables and sections are the site's. */
+#v-dorks [hidden]{display:none!important}
+.dorks-tabs{margin:0 0 20px!important}
+.dorks-ask label{margin-top:0}
+.dorks-q{min-height:76px;font-size:17px}
+/* the search button stays in reach while filters scroll */
+.dorks-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;padding:10px 0;background:var(--bg)}
+.dorks-bar select{flex:1 1 0;min-width:0;border-radius:var(--pill);padding-left:18px;text-overflow:ellipsis}
+.dorks-go{flex:1 1 0;display:grid;place-items:center;min-height:48px;border:1px solid var(--fg);border-radius:var(--pill);background:var(--fg);color:var(--ink);font-weight:600;font-size:17px;text-decoration:none;cursor:pointer}
+.dorks-go[aria-disabled]{background:var(--box);color:var(--dim);border-color:var(--ln)}
+.dorks-mean{margin:6px 0 14px;color:var(--dim);overflow-wrap:anywhere}
+.dorks-sent{margin-top:14px}
+.dorks-sent code,.dorks-t code{font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.dorks-rows{display:grid;gap:22px;margin-bottom:22px}
+.dorks-row label{margin:0 0 6px;color:var(--fg)}
+.dorks-row .chips{margin:0 0 8px}
+.dorks-row small{color:var(--dim);font-size:14px}
+.dorks-line{display:flex;gap:6px;align-items:center}.dorks-line input{flex:1;min-width:0}
+#v-dorks input[type=search]{margin-bottom:12px}
+.dorks-tiles{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));padding-bottom:16px}
+.dorks-t{display:grid;gap:3px;align-content:start;width:100%;min-width:0;text-align:left;border-radius:var(--r2);padding:12px 16px;background:var(--pan);font-weight:400}
+.dorks-t span,.dorks-t code{color:var(--dim)}
+.dorks-saved{display:flex;gap:4px;align-items:center;margin-bottom:8px}
+@media(max-width:999px){.dorks-side{margin-top:28px}}
+@media(min-width:1000px){.dorks-grid:not([hidden]){display:grid;grid-template:auto auto 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:48px}.dorks-side{grid-area:1/2/4/3}.dorks-side>h2{margin-top:0}}

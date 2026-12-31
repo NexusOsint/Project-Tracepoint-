@@ -1,0 +1,17 @@
+{
+  "name": "tracepoint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tracepoint by Overfell. Open-source intelligence (OSINT) tools in one page, using public sources only.",
+  "homepage": "https://project-tracepoint.pages.dev",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "start": "wrangler pages dev site --port 8788 --compatibility-date 2026-12-01",
+    "build": "sh site/build.sh",
+    "deploy": "wrangler pages deploy site"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "wrangler": "^4.0.0"
+  }
+}

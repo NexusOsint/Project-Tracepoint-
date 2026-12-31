@@ -1,0 +1,13 @@
+/* Public records. Everything else comes from the kit; these are the parts it has no shape for. */
+.records-list{display:grid;gap:var(--gap)}.records-list>*{min-width:0;margin:0}.records-list>:empty{display:none}
+.records-row summary{align-items:flex-start}.records-row summary::before{flex:none;margin-top:7px}
+.records-row summary span{min-width:0;overflow-wrap:anywhere}.records-row strong{display:block;font-weight:600}
+.records-row small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+.records-list .k-card>.dim{font-size:14px;margin:12px 0}
+.records-row .k-kv{margin-bottom:12px}
+.records-links{display:flex;flex-wrap:wrap;gap:0 20px}.records-links a{display:inline-flex;align-items:center;min-height:44px}
+.records-quiet a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+#v-records .chips+.k-more{margin-top:16px}#v-records .tool-out{scroll-margin-top:12px}
+.records-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px;margin-bottom:14px}.records-grid>*{min-width:0}
+.records-dir{list-style:none;margin:0;padding:0}.records-dir li{border-top:1px solid var(--ln);padding:4px 0 10px}.records-dir li:first-child{border:0}
+.records-dir a{display:flex;align-items:center;min-height:44px}.records-dir small{display:block;color:var(--dim);font-size:14px}

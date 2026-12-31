@@ -1,0 +1,68 @@
+name: Windows app
+# Builds the app on Windows, installs it, starts it and checks it. Publishing a release with a new tag such as v1.0.0 also adds the files to it.
+on:
+  push:
+    branches: ['**']
+    paths: ['pc/**', '.github/workflows/pc-app.yml']
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: {run: {working-directory: pc, shell: pwsh}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --no-package-lock playwright-core@1.63.0
+      - name: Install it and check it
+        run: |
+          Start-Process -Wait dist/Tracepoint-Setup.exe -ArgumentList '/S'
+          Get-Process Tracepoint -ErrorAction SilentlyContinue | Stop-Process -Force
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter Tracepoint.exe | Select-Object -First 1
+          if (-not $exe) { throw 'The installer did not install Tracepoint.exe' }
+          node test.mjs $exe.FullName installed.png
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Check the version that needs no install
+        run: |
+          Get-Process Tracepoint -ErrorAction SilentlyContinue | Stop-Process -Force
+          node test.mjs (Resolve-Path dist/Tracepoint-Portable.exe).Path portable.png
+      - name: Checksums
+        run: |
+          Get-ChildItem dist/Tracepoint-*.exe | Where-Object Name -NotLike '*uninstaller*' | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content dist/SHA256SUMS.txt
+          Get-Content dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracepoint-windows
+          path: |
+            pc/dist/Tracepoint-Setup.exe
+            pc/dist/Tracepoint-Portable.exe
+            pc/dist/SHA256SUMS.txt
+            pc/*.png
+            !pc/icon.png
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: tracepoint-windows, path: out}
+      - env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ github.ref_name }}'}
+        run: |
+          cd out && find . -name '*.exe' -o -name SHA256SUMS.txt | xargs -I{} mv -n {} . || true
+          { cat ../pc/RELEASE.md; echo; echo '```'; cat SHA256SUMS.txt; echo '```'; } > notes.md
+          TITLE="Tracepoint ${TAG#v} for Windows"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" Tracepoint-Setup.exe Tracepoint-Portable.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TITLE" --notes-file notes.md
+          else
+            gh release create "$TAG" Tracepoint-Setup.exe Tracepoint-Portable.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "$TITLE" --notes-file notes.md
+          fi

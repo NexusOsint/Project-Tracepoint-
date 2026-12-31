@@ -1,0 +1,15 @@
+name: Something is broken
+description: A tool, camera or source that doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: tool
+    attributes: {label: Which tool?, placeholder: Website check}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What did you do and what happened?, description: Include what you typed, unless it is private.}
+    validations: {required: true}
+  - type: input
+    id: device
+    attributes: {label: Device and browser, placeholder: "iPhone, Safari"}

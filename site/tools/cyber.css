@@ -1,0 +1,18 @@
+/* Cyber threats: only what the shared kit has no part for */
+.cyber-lead>b{display:inline-block;background:var(--fg);color:var(--ink);border-radius:var(--pill);padding:2px 14px;font-weight:600}
+.cyber-lead>h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:12px 0 8px}
+.cyber-lead h3{font-size:15px;margin:16px 0 6px}
+.cyber-lead p{margin:0 0 8px}
+.cyber-ul{margin:0;padding-left:20px}
+.cyber-ul li{margin:4px 0}
+.cyber-dim{color:var(--dim)}
+.cyber-row summary{align-items:center}
+.cyber-t{flex:1;min-width:0;display:grid;gap:1px;overflow-wrap:anywhere}
+.cyber-t span,.cyber-t small{font-weight:400}
+.cyber-t small{color:var(--dim);font-size:13px}
+.cyber-row summary>.tag{flex:none}
+.cyber-in{padding:0 0 14px}
+#v-cyber .item{align-items:center;padding:4px 0}
+#v-cyber .item a{display:flex;align-items:center;min-height:40px}
+@media(max-width:640px){#v-cyber .k-stats div:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:761px){#v-cyber .chips button{min-height:40px}}

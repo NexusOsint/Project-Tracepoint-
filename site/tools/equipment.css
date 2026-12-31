@@ -1,0 +1,9 @@
+.equipment-src{color:var(--dim);font-size:14px}
+.equipment-links,.equipment-slips{list-style:none;margin:0;padding:0}
+.equipment-links li{padding:4px 0;border-top:1px solid var(--ln)}.equipment-links li:first-child{border-top:0}
+.equipment-links a{display:flex;align-items:center;min-height:40px}.equipment-links span{display:block;color:var(--dim);font-size:14px;padding-bottom:6px}
+.equipment-slips li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:6px 0;overflow-wrap:anywhere}.equipment-slips span{color:var(--dim)}
+.equipment-or{align-self:center;color:var(--dim)}
+.equipment-src a{display:inline-flex;align-items:center;min-height:40px}
+#v-equipment .chips+.k-more{margin-top:16px}
+#v-equipment .k-card>.k-note{margin-bottom:12px}

@@ -1,0 +1,26 @@
+#v-signals .signals-lead{font-size:17px;line-height:1.45;margin:0 0 8px}
+#v-signals .signals-src,#v-signals .signals-key{color:var(--dim);font-size:14px;margin:12px 0 0}
+#v-signals .k-card h3{font-size:16px;margin:20px 0 6px}
+#v-signals .signals-map{position:relative;height:min(62vh,520px);min-height:320px;border-radius:var(--r2);overflow:hidden;background:var(--bg);scroll-margin-top:12px}
+#v-signals .signals-pick{border-top:1px solid var(--ln);margin-top:14px}
+#v-signals .signals-pick h3{font-size:20px;margin:14px 0 6px}
+#v-signals .signals-row{display:block;width:100%;min-height:44px;text-align:left;background:none;border:0;border-top:1px solid var(--ln);border-radius:0;padding:10px 0;font-weight:400;white-space:normal;overflow-wrap:anywhere}
+#v-signals .signals-row>*{display:block}.signals-row strong,.signals-line strong{font-weight:600}
+#v-signals .signals-row span,#v-signals .signals-line span,#v-signals .signals-row small{color:var(--dim);font-size:14px}
+#v-signals .signals-row small{color:var(--fg)}
+#v-signals .signals-line{border-top:1px solid var(--ln);padding:10px 0}#v-signals .signals-line>*{display:block}#v-signals .signals-line p{margin:3px 0 0}
+#v-signals .signals-over{display:grid;gap:8px 28px}
+@media(min-width:900px){#v-signals .signals-over{grid-template-columns:300px minmax(0,1fr)}}
+#v-signals .signals-sky{display:block;width:100%;max-width:300px;margin:0 auto}
+#v-signals .signals-sky .ring{fill:none;stroke:var(--ln2);stroke-width:1}
+#v-signals .signals-sky text{fill:var(--dim);font-size:11px}#v-signals .signals-sky .nm{fill:var(--fg);font-size:10px;paint-order:stroke;stroke:var(--pan);stroke-width:3px}
+#v-signals .signals-sky .lit{fill:var(--fg)}#v-signals .signals-sky .dim{fill:#77777f}
+#v-signals .maplibregl-ctrl-group{background:var(--box);border:1px solid var(--ctl)}#v-signals .maplibregl-ctrl-group button{width:40px;height:40px;min-height:40px;padding:0;border-radius:0}#v-signals .maplibregl-ctrl-icon{filter:invert(1)}
+#v-signals .maplibregl-ctrl-scale{background:none;color:var(--dim);border-color:var(--ln2)}
+#v-signals .maplibregl-ctrl-attrib{background:var(--box);color:var(--dim);font-size:12px}#v-signals .maplibregl-ctrl-attrib a{color:inherit}#v-signals .maplibregl-ctrl-attrib-button{filter:invert(1)}
+#v-signals .maplibregl-cooperative-gesture-screen{background:#000b;color:var(--fg)}
+#v-signals .maplibregl-ctrl-attrib-button::after{content:'';position:absolute;inset:-8px}
+#v-signals .in>.k-bar,#v-signals .tool-form~.k-bar{margin-top:10px}
+#v-signals .chip{min-height:40px}
+@media(pointer:coarse){#v-signals .chip{min-height:44px}}
+#v-signals .k-stats+p{margin-top:14px}

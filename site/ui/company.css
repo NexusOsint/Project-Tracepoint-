@@ -1,0 +1,74 @@
+/* Company map */
+#v-company .co-find{position:relative;z-index:2}
+#v-company #co-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:8px;list-style:none;background:var(--pan);border:1px solid var(--ln2);border-radius:var(--r);max-height:min(56vh,440px);overflow:auto}
+#v-company #co-sug li{padding:9px 14px;border-radius:var(--r2);cursor:pointer}
+#v-company #co-sug strong,#v-company #co-sug span{display:block;overflow-wrap:anywhere}
+#v-company #co-sug strong{font-weight:600}#v-company #co-sug span{color:var(--dim);font-size:14px}
+#v-company #co-sug li:hover{background:var(--up)}
+#v-company #co-sug li[aria-selected=true]{background:var(--fg);color:var(--ink)}
+#v-company #co-sug li[aria-selected=true] span{color:#4a4a4f}
+#v-company .co-out{margin-top:24px}
+#v-company .co-out>h2:first-child{margin-top:8px}
+#v-company .co-eg,#v-company .co-alt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+
+/* a named thing in the tree or a list of choices */
+#v-company .co-pl{display:block;text-align:left;min-width:0;padding:13px 18px;background:var(--pan);border:1px solid var(--ln);border-radius:var(--r);overflow-wrap:anywhere}
+#v-company button.co-pl:hover{background:var(--up);border-color:var(--ln2)}
+#v-company .co-out strong{display:block;font-weight:600;line-height:1.35}
+#v-company .co-out small{display:block;font-size:14px;line-height:1.4;font-weight:400;color:var(--dim)}
+
+#v-company .co-head{padding-top:12px}
+#v-company .co-back{margin-bottom:18px}
+#v-company .co-name{font:900 clamp(32px,5.4vw,60px)/1 var(--dot);letter-spacing:-.03em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+#v-company .co-desc{font-size:17px;color:var(--dim);margin:10px 0 20px}
+#v-company .co-desc::first-letter{text-transform:uppercase}
+#v-company .co-head .k-more{margin-top:8px}
+#v-company .k-stats{margin-top:24px}
+#v-company .co-out>.k-grid{margin-top:40px}
+
+/* tree: every connector is a run of round dots, 8px apart */
+#v-company .co-tree{margin-top:40px;--c:#77777f}
+#v-company .co-tree>h2{margin:0 0 18px}
+#v-company .co-up{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#v-company .co-up .co-pl{flex:0 1 250px;text-align:center}
+#v-company .co-trunk{width:4px;height:40px;margin:4px auto;background:radial-gradient(circle,var(--c) 1.6px,transparent 2px) 0 0/4px 8px}
+#v-company .co-me{width:fit-content;min-width:min(100%,300px);max-width:100%;margin:0 auto;padding:16px 28px;text-align:center;background:var(--fg);color:var(--ink);border-radius:var(--r);overflow-wrap:anywhere}
+#v-company .co-me strong{font-size:19px}#v-company .co-me small{color:#4a4a4f}
+#v-company .co-none{margin:0 auto;padding:12px 18px;text-align:center;color:var(--dim);border:1px dashed var(--ln2);border-radius:var(--r);width:fit-content}
+#v-company .co-filter{max-width:340px;margin:0 auto}
+#v-company .co-filter input{border-radius:var(--pill);padding-left:20px;background:var(--pan)}
+#v-company .co-filter+.co-cols{margin-top:4px}
+#v-company .co-filter::after{content:'';display:block;width:4px;height:24px;margin:4px auto 0;background:radial-gradient(circle,var(--c) 1.6px,transparent 2px) 0 0/4px 8px}
+#v-company .co-cols{--g:28px;position:relative;display:grid;gap:var(--g);padding-top:4px;align-items:start}
+#v-company .co-cols[data-n="1"]{max-width:520px;margin:0 auto}
+#v-company .co-cols[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-company .co-cols[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-company .co-cols::before{content:'';position:absolute;left:0;top:0;height:4px;width:calc(50% + 2px);background:radial-gradient(circle,var(--c) 1.6px,transparent 2px) 0 0/8px 4px}
+#v-company .co-cols[data-n="2"]::before{width:calc(50% + var(--g)/2 + 4px)}
+#v-company .co-cols[data-n="3"]::before{width:calc((100% + var(--g))*2/3 + 4px)}
+#v-company .co-tree ul:not(.co-also){list-style:none;margin:0;padding:0;min-width:0}
+#v-company .co-tree ul:not(.co-also)>li{position:relative;padding:4px 0 4px 26px}
+#v-company .co-tree ul:not(.co-also)>li::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:radial-gradient(circle,var(--c) 1.6px,transparent 2px) 0 0/4px 8px}
+#v-company .co-tree ul:not(.co-also)>li:last-child::before{bottom:auto;height:32px}
+#v-company .co-tree ul:not(.co-also)>li::after{content:'';position:absolute;left:8px;top:28px;width:16px;height:4px;background:radial-gradient(circle,var(--c) 1.6px,transparent 2px) 0 0/8px 4px}
+#v-company .co-row{display:flex;align-items:center;gap:4px}
+#v-company .co-nm{flex:1;min-width:0;min-height:52px;padding:5px 12px;text-align:left;background:none;border-color:transparent;border-radius:var(--r2);overflow-wrap:anywhere}
+#v-company .co-nm small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#v-company .co-x{width:44px;padding:0;flex:none;font-size:20px;line-height:1;background:none}
+#v-company .co-x[aria-expanded=true]{background:var(--up);border-color:var(--ln2)}
+#v-company .co-sub{padding-left:12px}#v-company .co-sub p{margin:4px 12px 10px}
+#v-company .co-more{justify-content:center;margin-top:16px}#v-company .co-more:empty{display:none}
+#v-company .co-tree .k-more{margin-top:20px}
+#v-company .co-also{columns:240px;column-gap:28px;margin:0;padding-left:18px;color:var(--dim)}#v-company .co-also li{break-inside:avoid;padding:3px 0;overflow-wrap:anywhere}
+@media(max-width:699px){#v-company .co-up .co-pl{flex:1 1 100%}#v-company .co-tree ul ul:not(.co-also)>li{padding-left:20px}#v-company .co-tree ul ul>li::after{width:8px}#v-company .co-sub{padding-left:4px}}
+
+#v-company .co-lead{list-style:none;margin:0;padding:0}
+#v-company .co-lead li{padding:10px 0;border-top:1px solid var(--ln)}
+#v-company .co-lead li:first-child{border-top:0;padding-top:0}
+#v-company .co-lead span{color:var(--dim)}
+#v-company .co-src{margin-top:28px}#v-company .co-src p{color:var(--dim)}#v-company .co-src a{color:var(--fg)}
+
+/* the tree draws itself from the top once */
+.cinematic #v-company .co-tree,.balanced #v-company .co-tree{animation:co-in .5s var(--ease)}
+.cinematic #v-company .co-tree{animation-duration:1s}
+@keyframes co-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}

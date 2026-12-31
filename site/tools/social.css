@@ -1,0 +1,20 @@
+/* News and social topics: charts, bars and link rows. Everything else comes from the kit. */
+.social-stack{display:grid;gap:var(--gap)}.social-stack>*{min-width:0;margin:0}.social-stack>:empty{display:none}.social-now{margin-top:24px}.social-now[hidden]{display:none}
+.social-stack .k-card h3{font-size:16px;margin:18px 0 6px}.social-stack .k-card>.dim{font-size:14px;margin:12px 0 0}
+.social-lead{font-size:18px;margin:0}
+.social-span{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--dim)}.social-span select{width:auto;min-width:180px}
+.social-row{padding:4px 0 10px;border-top:1px solid var(--ln)}.social-row:first-child{border-top:0}
+.social-row>a{display:flex;align-items:center;min-height:40px;font-weight:500}.social-row>span{display:block;padding-bottom:2px}.social-row small,.social-say small{display:block;color:var(--dim);font-size:14px}
+.social-links a{display:inline-flex;align-items:center;min-height:40px}
+.social-bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}.social-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.social-bars span{overflow-wrap:anywhere}.social-bars b{font-weight:600;font-variant-numeric:tabular-nums}
+.social-bars div{grid-column:1/-1;height:6px;background:var(--box);border-radius:6px;overflow:hidden}.social-bars i{display:block;height:100%;background:var(--fg);border-radius:6px}
+.social-fig{margin:12px 0}.social-chart{display:block;width:100%;height:auto;overflow:visible}
+.social-chart text{fill:var(--dim);font:13px var(--sans)}.social-chart .mark{fill:var(--fg);font-weight:700}
+.social-chart line{stroke:var(--ln)}.social-chart .base{stroke:var(--ctl)}.social-chart .bar{fill:var(--ctl)}.social-chart .neg{fill:var(--ctl)}.social-chart .hot{fill:var(--fg)}
+@media(max-width:560px){.social-chart text{font-size:22px}}
+.social-peak{padding-top:2px}.social-peak p{margin:0 0 4px;color:var(--dim)}
+.social-say{margin:0;padding:12px 0;border-top:1px solid var(--ln)}.social-say p{margin:0 0 4px;overflow-wrap:anywhere}
+.tool .chips.social-chips{margin:4px 0 0}
+.social-chips .chip{min-height:40px}@media(max-width:760px){.social-chips .chip{min-height:44px}}
+.social-stack .k-card .social-gap{margin:14px 0 4px}
+@media(min-width:900px){.social-chart text{font-size:9px}}

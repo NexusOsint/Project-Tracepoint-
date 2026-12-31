@@ -1,0 +1,11 @@
+name: Idea
+description: A new tool, camera feed or public source
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: What should Tracepoint do?}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Link to the public source, if you have one}

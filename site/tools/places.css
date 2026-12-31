@@ -1,0 +1,52 @@
+/* Places map. The map frame, search box, panel, rows and buttons come from map.css (.tmap); only what is new is here. */
+.places .places-none{padding:140px 20px}
+.places .mctl [hidden]{display:none}
+.places .sug .hint{margin:0}
+.places .sug .state.bad{padding:12px 14px;color:var(--fg)}
+.places .places-tip{position:absolute;z-index:3;left:50%;bottom:44px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--pan);border:1px solid var(--ln2);border-radius:var(--pill);padding:9px 18px;font-size:14.5px;pointer-events:none}
+.places.places-tooling :is(.places-tip,.mtop){display:none}
+.places .cbody>:first-child{margin-top:0}
+.places .cbody .hint{margin:12px 0}
+.places .cbody .tools{margin:10px 0}
+.places .phead p{overflow-wrap:anywhere}
+.places .places-acts{display:flex;gap:8px;padding:0 20px 12px}
+.places .places-acts button{flex:1 1 0;padding-inline:8px;white-space:nowrap}
+.places .places-copy{justify-content:flex-start;align-items:center;flex-wrap:nowrap;gap:12px}
+.places .places-copy small{flex:0 0 72px}
+.places .places-copy b{font-weight:500;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.places .facts .fact:last-child{border-bottom:0}
+.places .places-note{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px;border-left:3px solid var(--fg);padding-left:12px}
+.places .places-chips{display:flex;flex-wrap:wrap;gap:6px}
+.places .places-chips button{padding:6px 14px;font-weight:400}
+.places .places-chips .on{background:var(--fg);color:var(--ink);border-color:var(--fg);font-weight:500}
+.places .places-pair{display:flex;gap:8px;margin:10px 0;align-items:flex-end}
+.places .places-pair>*{flex:1 1 0;min-width:0;min-height:48px}
+.places .places-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.places .places-go{display:grid;align-content:center;min-height:48px;padding:6px 14px;border:1px solid var(--ln);border-radius:var(--r2);background:var(--box);color:var(--fg);text-decoration:none;font-weight:500;line-height:1.25}
+.places .places-go small{color:var(--dim);font-weight:400;font-size:13px}
+.places .places-go:hover{border-color:var(--ln2);background:var(--up)}
+.places .places-field{margin:10px 0}
+.places .places-field label{margin:0 0 4px}
+.places .places-field textarea{min-height:96px}
+.places .places-pair .places-field{margin:0}
+.places .places-line+.places-line{border-top:1px solid var(--ln);margin-top:14px}
+.places .places-file{display:none}
+.places .places-hud{display:none;position:absolute;z-index:4;left:50%;bottom:44px;transform:translateX(-50%);width:min(460px,calc(100% - 20px));background:var(--pan);border:1px solid var(--ln2);border-radius:var(--r);padding:14px;gap:10px}
+.places .places-hud.on{display:grid}
+.places .places-read strong{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.places .places-read span{color:var(--dim);font-size:14px}
+.places .places-keys{display:flex;gap:6px}
+.places .places-keys button{flex:1;padding:8px}
+.places .maplibregl-ctrl-scale{background:none;color:var(--dim);border-color:var(--ln2)}
+.places:has(.cam.on) .maplibregl-ctrl-bottom-right{right:calc(var(--w) + 14px)}
+@media(max-width:760px){
+.places .mctl{top:70px}
+.places .maplibregl-ctrl-bottom-left{bottom:0;max-width:calc(100% - 130px)}
+.places .places-tip{bottom:74px}
+.places .places-hud{bottom:62px}
+.places .maplibregl-ctrl-bottom-right{right:auto;left:0}
+.places .maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0 0 12px 12px}
+.places:has(.cam.on) .maplibregl-ctrl-bottom-right{display:none}
+.places .places-acts{padding:0 18px 10px}
+.places .cam.places-card:not(.tall) .cbody{max-height:24dvh}
+}

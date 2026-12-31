@@ -1,0 +1,33 @@
+{
+  "name": "tracepoint-pc",
+  "productName": "Tracepoint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tracepoint by Overfell, as a Windows app",
+  "author": "Overfell",
+  "license": "SEE LICENSE IN ../LICENSE.md",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "dev.pages.project-tracepoint",
+    "copyright": "Copyright 2026 Overfell",
+    "files": ["main.js", "offline.html", "icon.png"],
+    "electronLanguages": ["en-US"],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {"target": ["nsis", "portable"], "icon": "build/icon.png"},
+    "nsis": {"oneClick": true, "perMachine": false, "artifactName": "Tracepoint-Setup.exe", "shortcutName": "Tracepoint"},
+    "portable": {"artifactName": "Tracepoint-Portable.exe"}
+  }
+}

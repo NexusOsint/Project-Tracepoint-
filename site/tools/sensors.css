@@ -1,0 +1,17 @@
+.sensors-ch{display:block;width:100%;max-width:520px;height:auto;margin:0 0 6px}
+.sensors-ch text{fill:var(--dim);font:12px var(--sans)}
+.sensors-ch .b{fill:var(--fg)}.sensors-ch .b2{fill:var(--ctl)}.sensors-ch .l{fill:none;stroke:var(--ln2)}.sensors-ch .hit{fill:transparent}
+.sensors-ch .t{fill:var(--fg);font-weight:600}.sensors-ch .r{stroke:var(--pan);stroke-width:2}
+.sensors-ch g:hover .b,.sensors-ch g:hover .b2{fill:var(--dim)}
+.sensors-ask{display:grid;gap:12px;margin-top:12px}
+.sensors-row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.sensors-row label{display:grid;gap:4px;flex:1 1 200px;min-width:0;color:var(--dim);font-size:14px}
+.sensors-row input,.sensors-row select{min-width:0;max-width:100%}
+.sensors-big{font-size:clamp(20px,2.4vw,26px);line-height:1.3;font-weight:600;margin:0 0 6px;max-width:44ch;text-wrap:balance}
+.sensors-acts{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px}
+.sensors-acts a,.sensors-links a{display:inline-flex;align-items:center;min-height:40px}
+.sensors-links{display:flex;flex-wrap:wrap;gap:0 18px}
+.sensors-c{grid-template-columns:80px minmax(0,1fr);column-gap:10px}.sensors-c>b{white-space:nowrap}
+@media(min-width:761px){.sensors-row label{max-width:340px}}
+.sensors-else{display:grid;gap:6px;justify-items:start}.sensors-else button{min-height:40px;max-width:100%;white-space:normal;text-align:left}
+.sensors-gap{margin-top:12px}

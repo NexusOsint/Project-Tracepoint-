@@ -6,9 +6,9 @@ const kid=spawn(exe,['--remote-debugging-port='+port],{stdio:'ignore'});let b;
 for(let i=0;i<60&&!b;i++){await wait(1);b=await chromium.connectOverCDP('http://127.0.0.1:'+port).catch(()=>null)}
 need(b,'the app starts');if(!b)process.exit(1);
 const page=b.contexts()[0].pages()[0];
-/* The terms come first, once on each computer: nothing else may start before Agree */
+/* The terms come first, every time the app is opened: nothing else may start before Agree */
 const first=await page.waitForFunction(()=>location.host==='project-tracepoint.pages.dev'&&(document.querySelector('#terms')?'the terms':typeof MODS!=='undefined'&&'the site'),null,{timeout:60000}).then(h=>h.jsonValue(),()=>'nothing');
-console.log('first screen: '+first);
+need(first==='the terms','the terms come first');
 if(first==='the terms'){need(await page.evaluate(()=>typeof MODS==='undefined'),'nothing opens before the terms are accepted');await page.screenshot({path:pic.replace('.png','-terms.png')}).catch(()=>{});await page.getByRole('button',{name:'Agree and enter'}).click()}
 await page.waitForFunction(()=>location.host==='project-tracepoint.pages.dev'&&typeof MODS!=='undefined'&&typeof openTool==='function',null,{timeout:60000}).then(()=>need(true,'Tracepoint loads'),()=>need(false,'Tracepoint loads'));
 need(await page.evaluate(()=>typeof require==='undefined'&&typeof process==='undefined'),'the page has no access to the computer');

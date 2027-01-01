@@ -1,5 +1,6 @@
 'use strict';
-/* The terms, and the Agree screen that comes before everything else. intro.js hands its start to tpTerms(), which runs it only once this version has been accepted on this device.
+/* The terms, and the Agree screen that comes before everything else. intro.js hands its start to tpTerms(), which runs it only after Agree, each time the site or app is opened.
+   A refresh within half an hour of agreeing doesn't ask again.
    The words are in terms/terms.md. terms/build.mjs puts them in here and in terms.html, and build.sh runs it. Don't edit terms.js by hand. */
 {
 const VERSION=/*VERSION*/'',TEXT=/*TEXT*/[];
@@ -14,7 +15,9 @@ const inline=l=>l.map(w=>typeof w==='string'?w:w.length<3?el('strong',{textConte
 const text=()=>TEXT.map(([t,v])=>t==='ul'?el('ul',{},...v.map(i=>el('li',{},...inline(i)))):el(t,{},...inline(v)));
 const brand=()=>el('p',{className:'terms-by'},el('img',{src:'/icon.svg',alt:'',width:36,height:36}),el('span',{},el('b',{textContent:'TRACEPOINT'}),'by ',el('strong',{textContent:'Overfell'})));
 let now=null;   // agreed in this page view, for browsers that save nothing
-const given=()=>{if(now)return now;try{const a=JSON.parse(localStorage.tp_terms);return a?.v===VERSION?a:null}catch{return null}};
+const last=()=>{if(now)return now;try{const a=JSON.parse(localStorage.tp_terms);return a?.v===VERSION?a:null}catch{return null}};   // for Settings, which shows the date
+/* sessionStorage ends with the tab or the app, so a new one always asks */
+const given=()=>{if(now)return true;try{const a=JSON.parse(sessionStorage.tp_terms_in),age=Date.now()-new Date(a.at);return a.v===VERSION&&age>=0&&age<18e5}catch{return false}};
 
 /* lays a card over everything. The rest of the page can't be reached until it closes */
 function lay(...k){
@@ -36,7 +39,7 @@ function ask(begin){
       el('p',{textContent:'By tapping Agree and enter, you accept the terms and conditions, and confirm that you’re 18 or older or have a parent’s or guardian’s permission.'}),
       el('div',{className:'terms-go'},btn('Agree and enter',yes,'pri'),btn('Leave',leave)))];
   const over=lay(...page);title.focus();
-  function yes(){now={v:VERSION,at:new Date().toISOString()};try{localStorage.tp_terms=JSON.stringify(now)}catch{}over.close();begin()}
+  function yes(){now={v:VERSION,at:new Date().toISOString()};try{localStorage.tp_terms=JSON.stringify(now)}catch{}try{sessionStorage.tp_terms_in=JSON.stringify(now)}catch{}over.close();begin()}
   function leave(){
     const t=head('You need to agree first');
     over.card.replaceChildren(el('div',{className:'terms-in'},brand(),t,el('p',{textContent:'Tracepoint only opens for people who accept its terms. You can close this page now.'})),
@@ -48,7 +51,7 @@ function ask(begin){
 /* the same words, opened from Settings */
 function read(){
   if(document.getElementById('terms'))return;
-  const [,...rest]=text(),title=head('Terms and conditions'),a=given(),day=a?.at&&new Date(a.at).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  const [,...rest]=text(),title=head('Terms and conditions'),a=last(),day=a?.at&&new Date(a.at).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   const shut=()=>{removeEventListener('keydown',key,true);over.close()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut()}};
   const over=lay(el('div',{className:'terms-in'},brand(),title,el('div',{className:'terms-text'},...rest),day?el('p',{className:'terms-day',textContent:'You agreed to these terms on '+day+'.'}):''),
     el('div',{className:'terms-foot'},el('div',{className:'terms-go'},btn('Close',shut,'pri'))));
